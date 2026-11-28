@@ -125,6 +125,36 @@ describe("game surface", () => {
     expect(await screen.findByRole("button", { name: "Fullscreen" })).toBeInTheDocument();
   });
 
+  it("falls back to CSS fullscreen overlay when requestFullscreen resolves silently without entering fullscreen", async () => {
+    const { container } = render(<GameSurface game={baseGame} />);
+    await screen.findByRole("button", { name: "Start run" });
+
+    const root = container.querySelector<HTMLElement>('[data-game-surface-root="true"]')!;
+    const silentRequestFullscreen = vi.fn().mockResolvedValue(undefined);
+
+    Object.defineProperty(document, "fullscreenEnabled", {
+      configurable: true,
+      value: true,
+    });
+    Object.defineProperty(document, "fullscreenElement", {
+      configurable: true,
+      value: null,
+    });
+    Object.defineProperty(root, "requestFullscreen", {
+      configurable: true,
+      value: silentRequestFullscreen,
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "Fullscreen" }));
+    expect(silentRequestFullscreen).toHaveBeenCalledTimes(1);
+    expect(await screen.findByRole("button", { name: "Exit fullscreen" })).toBeInTheDocument();
+    expect(root).toHaveAttribute("data-fullscreen", "true");
+
+    fireEvent.click(screen.getByRole("button", { name: "Exit fullscreen" }));
+    expect(root).toHaveAttribute("data-fullscreen", "false");
+    expect(screen.getByRole("button", { name: "Fullscreen" })).toBeInTheDocument();
+  });
+
   it("renders embed games in an iframe shell with fullscreen control and without misleading sound toggle", () => {
     render(
       <GameSurface

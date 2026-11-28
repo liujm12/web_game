@@ -55,6 +55,9 @@ export function GameSurface({ game }: GameSurfaceProps) {
       return;
     }
 
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setFallbackFullscreen(false);
@@ -62,7 +65,10 @@ export function GameSurface({ game }: GameSurfaceProps) {
     }
 
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [fallbackFullscreen]);
 
   const handleToggleFullscreen = useCallback(async () => {
@@ -77,6 +83,9 @@ export function GameSurface({ game }: GameSurfaceProps) {
       } catch {
         setNativeFullscreen(false);
       }
+      if (document.fullscreenElement !== element) {
+        setNativeFullscreen(false);
+      }
       return;
     }
 
@@ -85,13 +94,19 @@ export function GameSurface({ game }: GameSurfaceProps) {
       return;
     }
 
-    if (typeof element.requestFullscreen === "function") {
+    const canUseNativeFullscreen =
+      document.fullscreenEnabled !== false &&
+      typeof element.requestFullscreen === "function";
+
+    if (canUseNativeFullscreen) {
       try {
         await element.requestFullscreen();
-        return;
+        if (document.fullscreenElement === element) {
+          setNativeFullscreen(true);
+          return;
+        }
       } catch {
-        setFallbackFullscreen(true);
-        return;
+        // Fall through to CSS fullscreen overlay when native Fullscreen API is blocked.
       }
     }
 
