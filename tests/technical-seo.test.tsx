@@ -53,13 +53,19 @@ describe("technical SEO surfaces", () => {
     expect(body).not.toContain("/my-games");
   });
 
-  it("keeps private utility routes out of crawling", () => {
+  it("keeps private utility routes out of crawling and allows Mediapartners-Google", () => {
     const rules = robots().rules;
-    const rule = Array.isArray(rules) ? rules[0] : rules;
+    const ruleList = Array.isArray(rules) ? rules : [rules];
+    const defaultRule = ruleList[0];
+    const adsenseRule = ruleList.find(
+      (entry) => entry.userAgent === "Mediapartners-Google",
+    );
 
-    expect(rule.disallow).toEqual(
+    expect(defaultRule.disallow).toEqual(
       expect.arrayContaining(["/admin", "/api", "/my-games"]),
     );
+    expect(defaultRule.disallow).not.toContain("/ads.txt");
+    expect(adsenseRule?.allow).toBe("/");
   });
 
   it("uses page-specific guide dates and includes the editorial policy", async () => {
