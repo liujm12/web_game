@@ -7,6 +7,8 @@ import { JsonLd } from "@/components/json-ld";
 import { PlayerDashboard } from "@/components/player-dashboard";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { guides } from "@/data/guides";
+import { getGuideLinkLabel } from "@/lib/content-cluster-links";
 import {
   getFeaturedGames,
   getPublicGames,
@@ -59,6 +61,17 @@ export default async function Home() {
   const featuredGames = getFeaturedGames(content);
   const publicGames = getPublicGames(content);
   const queueGames = featuredGames.slice(1, 4);
+  const featuredGuideSlugs = [
+    "how-to-play-patrol-escape",
+    "2048-corner-strategy",
+    "recover-a-crowded-2048-board",
+    "snake-build-space-before-length",
+    "minesweeper-opening-and-pattern-guide",
+    "sudoku-scanning-and-notes-guide",
+  ];
+  const featuredGuides = featuredGuideSlugs
+    .map((slug) => guides.find((guide) => guide.slug === slug))
+    .filter((guide): guide is (typeof guides)[number] => Boolean(guide));
 
   return (
     <div className="min-h-screen text-white">
@@ -191,6 +204,72 @@ export default async function Home() {
                 </p>
               </Link>
             ))}
+          </div>
+        </section>
+
+        <section
+          aria-labelledby="featured-guides-heading"
+          className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-10"
+        >
+          <div className="rounded-[32px] border border-cyan-100/12 bg-[#0a0d18]/88 p-6 shadow-[0_24px_70px_rgba(2,6,23,0.42)] sm:p-8">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+              <div>
+                <p className="text-xs font-black uppercase tracking-[0.3em] text-orange-200/75">
+                  Original strategy library
+                </p>
+                <h2
+                  id="featured-guides-heading"
+                  className="mt-3 text-3xl font-black tracking-tight text-white sm:text-4xl"
+                >
+                  Verified walkthroughs written from real boards
+                </h2>
+              </div>
+              <p className="max-w-xl text-sm leading-7 text-slate-400">
+                Every guide on TurboArcade breaks down concrete mechanics, opening
+                patterns, and recovery moves checked directly against our live
+                game builds.
+              </p>
+            </div>
+            <div className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {featuredGuides.map((guide) => (
+                <article
+                  key={guide.slug}
+                  className="flex flex-col justify-between rounded-[24px] border border-white/10 bg-white/[0.04] p-5 transition hover:-translate-y-0.5 hover:border-cyan-200/25"
+                >
+                  <div>
+                    <p className="text-[11px] font-black uppercase tracking-[0.22em] text-cyan-200/75">
+                      {guide.eyebrow} · {guide.readTime}
+                    </p>
+                    <h3 className="mt-3 text-xl font-black text-white">
+                      {guide.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-7 text-slate-300">
+                      {guide.summary}
+                    </p>
+                  </div>
+                  <Link
+                    href={`/guides/${guide.slug}`}
+                    className="mt-5 inline-flex items-center text-sm font-black text-orange-200 transition hover:text-cyan-200"
+                  >
+                    {getGuideLinkLabel(guide)} →
+                  </Link>
+                </article>
+              ))}
+            </div>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link
+                href="/guides"
+                className="inline-flex rounded-full bg-cyan-300 px-5 py-2.5 text-sm font-black text-cyan-950 transition hover:bg-orange-300 hover:text-orange-950"
+              >
+                {`Browse all ${guides.length} strategy guides`}
+              </Link>
+              <Link
+                href="/traffic-puzzle-games"
+                className="inline-flex rounded-full border border-cyan-200/20 bg-cyan-300/10 px-5 py-2.5 text-sm font-black text-cyan-100 transition hover:border-cyan-200/40 hover:bg-cyan-300/20"
+              >
+                Explore Traffic Puzzle Games hub
+              </Link>
+            </div>
           </div>
         </section>
 

@@ -79,8 +79,14 @@ export default async function TermsPage() {
             <section>
               <h2 className="text-xl font-semibold text-white">Contact</h2>
               <p className="mt-3">
-                Questions about these terms can be sent to
-                {` ${content.site.supportEmail}`}.
+                Questions about these terms can be sent to{" "}
+                <a
+                  href={`mailto:${content.site.supportEmail}`}
+                  className="font-semibold text-cyan-200 underline hover:text-cyan-100"
+                >
+                  {content.site.supportEmail}
+                </a>
+                .
               </p>
             </section>
 

@@ -1,6 +1,6 @@
-import { SiteFooter } from "@/components/site-footer";
 import type { Metadata } from "next";
 
+import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { getSiteContent } from "@/lib/site-content";
 import { buildSocialMetadata } from "@/lib/social-metadata";
@@ -8,13 +8,13 @@ import { buildSocialMetadata } from "@/lib/social-metadata";
 export const metadata: Metadata = buildSocialMetadata({
   title: "Privacy Policy | TurboArcade",
   description:
-    "Read how TurboArcade handles browser storage, analytics, advertising, and privacy choices.",
+    "Read how TurboArcade handles browser storage, analytics, Google AdSense advertising cookies, and user privacy choices.",
   path: "/privacy",
 });
 
 export default async function PrivacyPage() {
   const content = await getSiteContent();
-  const updatedAt = "October 9, 2026";
+  const updatedAt = "December 6, 2026";
 
   return (
     <div className="min-h-screen bg-slate-950 text-white">
@@ -29,48 +29,96 @@ export default async function PrivacyPage() {
             <section>
               <h2 className="text-xl font-semibold text-white">What this policy covers</h2>
               <p className="mt-3">
-                This policy explains how TurboArcade handles site usage data,
-                gameplay activity, advertising signals, and support requests. It
-                applies to the homepage, game pages, category pages, policy
-                pages, and any future interactive features we add.
+                This policy explains how TurboArcade handles on-device browser
+                storage, server logs, Google AdSense advertising cookies, and
+                support emails. It applies to the homepage, game pages, category
+                pages, strategy guides, and policy pages on playturboarcade.com.
               </p>
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold text-white">Information we collect</h2>
+              <h2 className="text-xl font-semibold text-white">
+                On-device browser storage (no account required)
+              </h2>
               <p className="mt-3">
-                TurboArcade may collect limited technical information such as
-                browser type, device type, approximate region, page views,
-                referral source, session length, and gameplay interactions such
-                as clicks on a Start button or category shelf. We use this
-                information to understand which games load well, which pages
-                help users discover more content, and which layouts are worth
-                improving.
+                TurboArcade does not require user registration or login. Features
+                such as recently played games, saved favorites, personal best
+                scores, Patrol Escape level bests, and your Sound On/Off toggle
+                are stored locally inside your browser&apos;s{" "}
+                <code className="rounded bg-white/10 px-1.5 py-0.5 text-cyan-100">
+                  localStorage
+                </code>
+                . This local gameplay data stays on your device, is not sent to a
+                TurboArcade account server, and can be cleared at any time
+                through your browser&apos;s site-data settings.
               </p>
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold text-white">Advertising and cookies</h2>
+              <h2 className="text-xl font-semibold text-white">
+                Advertising, Google AdSense, and cookies
+              </h2>
               <p className="mt-3">
-                When Google AdSense is enabled, Google and its partners may use
-                cookies, local storage, and similar
-                technologies to show ads, measure performance, prevent fraud,
-                and limit repetitive ad delivery.
+                TurboArcade uses Google AdSense to serve advertisements.
+                Third-party vendors, including Google, use cookies to serve ads
+                based on a user&apos;s prior visits to this website or other
+                websites on the Internet.
               </p>
               <p className="mt-3">
-                TurboArcade uses consent and privacy controls where required by
-                applicable law, including tools provided through Google&apos;s
-                Privacy &amp; messaging services when advertising is active.
+                Google&apos;s use of advertising cookies enables it and its
+                partners to serve ads to users based on their visit to
+                TurboArcade and/or other sites on the Internet. You can learn how
+                Google collects and processes data on partner sites at{" "}
+                <a
+                  href="https://policies.google.com/technologies/partner-sites"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-cyan-200 underline hover:text-cyan-100"
+                >
+                  How Google uses information from sites or apps that use our
+                  services
+                </a>
+                .
+              </p>
+              <p className="mt-3">
+                You may opt out of personalized advertising at any time by
+                visiting{" "}
+                <a
+                  href="https://adssettings.google.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-cyan-200 underline hover:text-cyan-100"
+                >
+                  Google Ads Settings
+                </a>
+                . You can also opt out of a third-party vendor&apos;s use of
+                cookies for personalized advertising by visiting{" "}
+                <a
+                  href="https://optout.aboutads.info"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-cyan-200 underline hover:text-cyan-100"
+                >
+                  www.aboutads.info
+                </a>
+                . Where required by applicable law (such as EEA, UK, or Swiss
+                regulations), TurboArcade displays consent choices through
+                Google&apos;s Privacy &amp; messaging tools.
               </p>
             </section>
 
             <section>
-              <h2 className="text-xl font-semibold text-white">How we use information</h2>
+              <h2 className="text-xl font-semibold text-white">
+                Technical logs and how information is used
+              </h2>
               <p className="mt-3">
-                We use collected information to operate the site, improve load
-                speed and game discovery, understand which content performs
-                best, detect misuse, and respond to support emails. We do not
-                sell personal information directly from this site.
+                Standard hosting infrastructure may process basic request
+                metadata (such as IP address, browser user agent, requested URL,
+                and response status) to deliver pages reliably, prevent abuse,
+                and diagnose outages. If you email us for support or content
+                corrections, we use your message only to investigate and respond
+                to your request. We do not sell personal information directly
+                from this site.
               </p>
             </section>
 
@@ -79,24 +127,31 @@ export default async function PrivacyPage() {
               <p className="mt-3">
                 TurboArcade is built for a general audience and is not directed
                 to children under 13. If you believe a child has provided
-                personal information through a support request, contact us and
-                we will review the request promptly.
+                personal information through a support email, contact us and we
+                will review and remove the message promptly.
               </p>
             </section>
 
             <section>
               <h2 className="text-xl font-semibold text-white">Contact and privacy requests</h2>
               <p className="mt-3">
-                For privacy questions, data requests, or advertising-related
-                concerns, contact {content.site.supportEmail}. Include the page
-                URL and enough detail for us to identify the request quickly.
+                For privacy questions, data deletion requests, or
+                advertising-related concerns, email{" "}
+                <a
+                  href={`mailto:${content.site.supportEmail}?subject=${encodeURIComponent("Privacy inquiry - TurboArcade")}`}
+                  className="font-semibold text-cyan-200 underline hover:text-cyan-100"
+                >
+                  {content.site.supportEmail}
+                </a>
+                . Include the page URL and enough detail for us to identify the
+                request quickly.
               </p>
             </section>
 
             <p>
-              This policy may be updated as the catalog, analytics stack, or
-              advertising setup changes. Material updates will be reflected on
-              this page with a new effective date.
+              This policy may be updated as the catalog, analytics setup, or
+              advertising configuration changes. Material updates will be
+              reflected on this page with a new effective date.
             </p>
           </div>
         </div>

@@ -200,7 +200,7 @@ export default async function GamePage({ params }: GamePageProps) {
               {game.title} fits a {game.estimatedSession.toLowerCase()} break
             </h2>
             <p className="mt-4 text-sm leading-7 text-slate-300">
-              {game.description}
+              {game.summary}
             </p>
             <div className="mt-5 grid gap-3">
               {bestFor.map((item) => (

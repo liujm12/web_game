@@ -60,6 +60,12 @@ const guideVerificationNotes = {
     "Checked the current 10x20 Block Drop build, its seven-bag piece randomizer, ghost landing outline, Next piece preview, clockwise rotation, soft and hard drops, line-clear scoring multipliers (100/300/500/800 times level), ten-line level progression, and pause flow.",
   "checkers-center-control-and-king-endgames":
     "Checked the current 8x8 American-rules Checkers Lite build against both Computer (Easy, Normal, Hard) and Local 2-player modes, including Orange moving first, mandatory captures and multi-jump chains, turn-ending king promotion, and threefold or forty-move draw rules.",
+  "merge-shot-2048-lane-and-combo-guide":
+    "Checked the current 5-column by 7-row Merge Shot 2048 build, its repeating tile queue preview, lane aiming with Arrow/A/D and on-screen controls, adjacent orthogonal merge chains, single post-merge column compaction, 2048 win check, and top-row danger line.",
+  "color-sort-tube-planning-guide":
+    "Checked the current Color Sort build across numbered four-layer tubes, two-buffer empty tubes at level start, matching-top-color pour rules, verified reverse-move level generation, and Undo and Reset recovery controls.",
+  "word-hunt-and-hangman-pattern-guide":
+    "Checked the current 8x8 eight-direction Word Hunt build (six hidden themed words, start-to-end letter selection, three-hint 100-point tradeoff) alongside Hangman's themed clues, A-Z keyboard and tap controls, and Easy (8), Normal (6), and Hard (5) miss limits.",
 } as const;
 
 function verifiedGuide(
@@ -926,6 +932,192 @@ export const guides: GameGuide[] = [
           "Keep two kings on adjacent diagonals so they protect each other while squeezing space.",
           "Track opposition: winning happens when the other side runs out of legal moves.",
           "Use Local 2 players mode or Easy computer games to practice clean two-king checkmates.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "merge-shot-2048-lane-and-combo-guide",
+    title: "Merge Shot 2048 Lane and Combo Guide",
+    eyebrow: "Cannon merge tactics",
+    summary:
+      "Plan two shots ahead on the 5x7 board, trigger multi-step merge chains, and keep columns clear of the top danger line in Merge Shot 2048.",
+    readTime: "6 min read",
+    ...verifiedGuide("merge-shot-2048-lane-and-combo-guide"),
+    relatedGameSlugs: ["merge-shot-2048", "2048"],
+    relatedGuideSlugs: ["2048-corner-strategy"],
+    relatedHub: { href: "/categories/brain", label: "Brain Games" },
+    sections: [
+      {
+        heading: "1. Build descending columns instead of burying small tiles",
+        paragraphs: [
+          "Merge Shot 2048 drops numbered blocks into five vertical lanes on a seven-row board. Unlike classic 2048 where the whole grid slides at once, every shot lands in the lowest open cell of your chosen lane and merges orthogonally with matching touching neighbors before each column compacts once.",
+          "The fastest way to lose a lane is dropping a larger tile—such as an 8 or 16—directly on top of a 2 or 4. That buried small tile cannot merge until everything above it disappears, permanently stealing a row in that column and pushing the stack closer to the top danger line.",
+        ],
+        tips: [
+          "Keep larger values near the bottom of each lane and smaller values on top.",
+          "Use the Next tile preview to decide whether to hold a lane open for an immediate follow-up merge.",
+          "Avoid filling a single center column more than four rows high early in the round.",
+        ],
+      },
+      {
+        heading: "2. Set up two-way junctions for multi-merge combos",
+        paragraphs: [
+          "Because merges check all four orthogonal directions (up, down, left, right) from the landing square, placing a tile between two matching neighbors triggers a chain reaction. For example, dropping a 4 onto a 4 that already touches an 8 merges into 8 and immediately chains into 16 in a single shot.",
+          "Planning those side-by-side pairings across lanes 2, 3, and 4 turns routine low-value drops into rapid height reduction. Every chained merge removes multiple blocks at once while multiplying your score gain.",
+        ],
+        tips: [
+          "Keep adjacent lanes stepped by powers of two (such as 16 next to 8 next to 4) so one merge cascades sideways.",
+          "Check the lane highlight column before pressing Space or tapping Fire so a quick lane switch does not miss the junction.",
+          "Remember the board compacts vertically once after the merge finishes, so plan for what settles directly underneath.",
+        ],
+      },
+      {
+        heading: "3. Dedicate one outer lane as a temporary staging column",
+        paragraphs: [
+          "The tile queue delivers a predictable rhythm of 2s, 4s, 8s, and 16s, but not every incoming block matches your main high-value stack immediately. Keeping lane 1 or lane 5 as a low staging lane absorbs awkward 2s and 4s until they combine into an 8 or 16 that feeds cleanly into the neighboring column.",
+          "Never let all five lanes fill evenly with mismatched values. Concentrating your small blocks into one staging lane keeps the other four columns clean, short, and ready for high-value merges toward 512, 1024, and 2048.",
+        ],
+        tips: [
+          "Keep at least two lanes three rows high or lower as breathing room.",
+          "Clear small pairs in your staging lane as soon as the queue gives you a match.",
+          "Do not dump a 16 into your small-tile staging lane unless it immediately merges sideways.",
+        ],
+      },
+      {
+        heading: "4. Protect the top danger row before chasing score",
+        paragraphs: [
+          "A run ends immediately if any settled block occupies the top row (row 1) or if you fire into a completely jammed lane. Once any column reaches row 2, switch immediately from building combos to clearing that tall lane.",
+          "Look first for an adjacent horizontal merge that pulls a block out of the high column, or fire a direct matching value into that lane only if it collapses the stack downward. Staying one row below the danger line gives you room to survive unlucky sequences and reach 2048.",
+        ],
+        tips: [
+          "Treat row 2 as your warning threshold in every column.",
+          "Prioritize height reduction over maximum chain size whenever two columns climb past halfway.",
+          "Review the Current and Next preview together before firing into any tall lane.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "color-sort-tube-planning-guide",
+    title: "Color Sort Tube Planning and Undo Guide",
+    eyebrow: "Buffer-tube logic",
+    summary:
+      "Keep buffer tubes open, clear complete four-layer colors in order, and use Undo cleanly to solve every Color Sort level.",
+    readTime: "5 min read",
+    ...verifiedGuide("color-sort-tube-planning-guide"),
+    relatedGameSlugs: ["color-sort"],
+    relatedGuideSlugs: ["minesweeper-opening-and-pattern-guide"],
+    relatedHub: { href: "/categories/brain", label: "Brain Games" },
+    sections: [
+      {
+        heading: "1. Treat empty tubes as working space, not storage closets",
+        paragraphs: [
+          "Every Color Sort level starts with filled four-layer tubes plus empty buffer tubes, and every layout is generated via verified reverse moves so a clean solution always exists. Because a pour is legal only onto an empty tube or onto the same top color/number with room remaining, empty tubes are the engine that makes rearranging possible.",
+          "The most common trap is pouring two different single-layer colors into both empty tubes during the first two moves. Once no empty tube remains, every color buried beneath a mismatched top layer becomes locked until you undo back out.",
+        ],
+        tips: [
+          "Aim to keep at least one tube completely empty while digging out buried colors.",
+          "Use the numbered layers (1 through 6) alongside the colors to scan stacks quickly.",
+          "Before moving a top layer into an empty tube, check whether that color already has a second exposed piece ready to join it.",
+        ],
+      },
+      {
+        heading: "2. Commit to finishing one full four-layer color at a time",
+        paragraphs: [
+          "Opening a fresh tube pays off most when you immediately consolidate three or four layers of the same color into it. Scan the top two layers of every tube at the start of the level and look for whichever number appears most often near the surface.",
+          "When you combine matching top layers, TurboArcade pours contiguous matching blocks together in a single move. Clearing one complete four-layer color turns its old pieces into a brand-new empty buffer tube, which rapidly opens the rest of the board.",
+        ],
+        tips: [
+          "Pick a target color with at least two pieces already exposed on top.",
+          "Whenever a tube holds three matching blocks at the bottom, prioritize uncovering its fourth piece to lock that tube permanently.",
+          "Never break apart a three-of-a-kind stack just to free one space unless it immediately completes another color.",
+        ],
+      },
+      {
+        heading: "3. Expose bottom layers in tall mixed tubes early",
+        paragraphs: [
+          "A tube containing four different colors—such as 1, 2, 3, and 4 stacked from bottom to top—is usually the bottleneck of the level. Pulling its top pieces off early reveals which colors are trapped underneath so you can decide which tubes to merge next.",
+          "Avoid moving a single piece back and forth between two identical tops without uncovering a new layer underneath. Every useful pour should either merge matching pieces into a larger stack or expose a previously buried color.",
+        ],
+        tips: [
+          "Prefer pours that empty a tube completely over pours that leave one stray block behind.",
+          "Check which color sits at the very bottom of each tube before choosing a destination for your buffer tube.",
+          "Tap a selected tube a second time to cancel selection cleanly without spending a move.",
+        ],
+      },
+      {
+        heading: "4. Use Undo to test branches and Reset when a sequence dead-ends",
+        paragraphs: [
+          "Color Sort has no countdown timer, so there is no penalty for pausing to trace two or three pours ahead. When a line of moves leaves every tube capped by mismatched colors, press Undo a few steps to return to the last position with an open buffer tube and try clearing a different top color first.",
+          "If you realize the opening consolidation itself buried a key color across multiple tubes, use Reset to return to the exact initial level arrangement with a fresh move count and apply what you just learned about the hidden bottom layers.",
+        ],
+        tips: [
+          "Undo two or three pours at the first sign of losing your last empty tube.",
+          "Remember the hidden bottom layers you uncovered before clicking Reset.",
+          "Advance with Next level once all tubes hold one pure color or sit empty.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "word-hunt-and-hangman-pattern-guide",
+    title: "Word Hunt and Hangman Pattern Guide",
+    eyebrow: "Word grid & deduction",
+    summary:
+      "Anchor rare letters to scan 8x8 Word Hunt grids faster and pair theme clues with smart letter order to protect your Hangman streak.",
+    readTime: "6 min read",
+    ...verifiedGuide("word-hunt-and-hangman-pattern-guide"),
+    relatedGameSlugs: ["word-hunt", "hangman"],
+    relatedGuideSlugs: ["memory-mosaic-and-pattern-pulse-training"],
+    relatedHub: { href: "/categories/brain", label: "Brain Games" },
+    sections: [
+      {
+        heading: "1. Hunt rare letters instead of scanning every row alphabetically",
+        paragraphs: [
+          "Word Hunt hides six themed words inside an 8x8 letter grid running horizontally, vertically, or diagonally in either forward or backward direction. Scanning for common starting letters like S, T, or A forces your eyes to check dozens of false leads.",
+          "Instead, pick the rarest letter inside a target word—such as Z, X, Q, K, V, W, or a distinctive double letter—and scan the grid strictly for that character. Once you spot it, check the eight surrounding neighbors for the adjacent letters in the word, then select the first letter and the last letter to lock it in.",
+        ],
+        tips: [
+          "Scan for the rarest letter in each word rather than its first letter.",
+          "Check backward and diagonal lines immediately whenever a rare letter sits near the middle of the 8x8 board.",
+          "Click or tap the first letter, then the last letter (or drag straight from start to end on desktop).",
+        ],
+      },
+      {
+        heading: "2. Use diagonal sweep passes and protect your hint budget",
+        paragraphs: [
+          "Diagonal and reversed words are the ones players usually leave for last. After clearing obvious horizontal and vertical entries, trace the four longest diagonals crossing the center of the board, reading both downward and upward.",
+          "Word Hunt allows up to three hints per puzzle, highlighting the first letter of an unfound word at a cost of 100 points each against your timed score. Saving hints for the final stubborn word keeps your score high while preventing long stalls.",
+        ],
+        tips: [
+          "Clear longer five-to-seven-letter words first; they have fewer legal placements on an 8x8 grid.",
+          "Keep track of crossed-out words in the list below the grid so you never re-search a completed word.",
+          "Press Escape if you clicked the wrong starting tile and want to reset your selection.",
+        ],
+      },
+      {
+        heading: "3. Read the Hangman theme clue before guessing your first letter",
+        paragraphs: [
+          "Every Hangman round pairs a hidden word with a short theme clue and a strict miss limit: Easy allows 8 wrong guesses, Normal allows 6, and Hard allows 5. Reading the clue and counting the exact blank slots immediately narrows the vocabulary pool before you risk a single miss.",
+          "Start with high-frequency vowels (E, A, O, I) and common structural consonants (R, S, T, N, L) rather than jumping straight to rare letters from a single hunch. Revealing the vowel skeleton turns most clues into one or two obvious candidates.",
+        ],
+        tips: [
+          "Count the word length alongside the theme clue before tapping or typing A–Z.",
+          "Open with E, A, R, S, T, or N when the clue could fit several words of the same length.",
+          "Switch to Easy (8 misses) when learning a new theme, then step up to Hard (5 misses) for streak challenges.",
+        ],
+      },
+      {
+        heading: "4. Protect your winning streak in tight Hangman endgames",
+        paragraphs: [
+          "When only one or two blanks remain—such as _ A _ E or _ O U N D—do not guess randomly if three or four candidate consonants still fit. Pause and re-read the theme clue word for word; it almost always eliminates every synonym except the exact target.",
+          "Remember that skipping a word mid-round resets your active streak to zero just like a loss. Taking five extra seconds to test remaining consonants against the clue preserves long streaks and builds a higher device best.",
+        ],
+        tips: [
+          "Re-read the clue whenever two or more words match the revealed pattern.",
+          "Check already-guessed letters on the A–Z keyboard so you mentally filter impossible endings.",
+          "Avoid Skip word unless you are genuinely starting a fresh streak run.",
         ],
       },
     ],

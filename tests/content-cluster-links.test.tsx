@@ -26,6 +26,9 @@ const guideLabels: Record<string, string> = {
   "sudoku-scanning-and-notes-guide": "Solve Sudoku with scanning and notes",
   "block-drop-stacking-and-line-clear-guide": "Stack cleaner boards in Block Drop",
   "checkers-center-control-and-king-endgames": "Control the board in Checkers",
+  "merge-shot-2048-lane-and-combo-guide": "Chain lane combos in Merge Shot 2048",
+  "color-sort-tube-planning-guide": "Plan buffer tubes in Color Sort",
+  "word-hunt-and-hangman-pattern-guide": "Spot patterns in Word Hunt and Hangman",
 };
 
 const bannedLabels = /^(click here|read more|learn more|read the guide)$/i;

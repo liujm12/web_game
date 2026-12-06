@@ -693,12 +693,14 @@
       "strategyTips": [
         "Develop near the center so each stone can contribute to horizontal, vertical, and diagonal lines.",
         "Block an opponent's open four immediately; a line with space at both ends cannot be answered after another extension.",
-        "Aim for two simultaneous open threats so one defensive stone cannot stop both winning continuations."
+        "Aim for two simultaneous open threats so one defensive stone cannot stop both winning continuations.",
+        "Build intersecting lines around the center of the 15x15 grid so a single stone simultaneously extends two separate threats."
       ],
       "commonMistakes": [
         "Extending a line near the edge limits the number of open ends and makes the plan easier to block.",
         "Scanning only rows and columns misses diagonal fours that are visually less obvious on a dense board.",
-        "Following one long line while the opponent builds two separate threats gives away the defensive tempo."
+        "Following one long line while the opponent builds two separate threats gives away the defensive tempo.",
+        "Waiting until an opponent builds a four-in-a-row before defending, when an unblocked open three already forces the next move."
       ],
       "faq": [
         {
@@ -708,6 +710,10 @@
         {
           "question": "Can I play Gomoku against the computer here?",
           "answer": "This build is a local two-player match. Black and white alternate turns on the same desktop or mobile device."
+        },
+        {
+          "question": "Why are open-ended threes dangerous on a 15x15 Gomoku board?",
+          "answer": "Three aligned stones with empty intersections on both ends can become an unstoppable open four on the very next turn unless the other player blocks one side immediately."
         }
       ],
       "playNotes": [
@@ -1089,12 +1095,14 @@
       "strategyTips": [
         "Keep one side flatter than the other so awkward pieces still have a landing spot.",
         "Rotate before the piece reaches the stack.",
-        "Clear single rows early instead of waiting forever for a perfect line."
+        "Clear single rows early instead of waiting forever for a perfect line.",
+        "Keep one side column open as a vertical well for the I piece, since a four-line clear pays 800 times your current level."
       ],
       "commonMistakes": [
         "Dropping too fast before checking the landing shape.",
         "Building a tall middle stack that blocks rotations.",
-        "Rotating at the last second on mobile."
+        "Rotating at the last second on mobile.",
+        "Waiting until a falling tetromino nears the stack before rotating it, where walls or uneven columns block the turn."
       ],
       "faq": [
         {
@@ -1104,6 +1112,10 @@
         {
           "question": "Can I play with a keyboard?",
           "answer": "Yes. Arrow keys work on desktop, and large buttons work on phones and tablets."
+        },
+        {
+          "question": "How does line-clear scoring scale across Block Drop levels?",
+          "answer": "Clearing 1, 2, 3, or 4 lines in one lock awards 100, 300, 500, or 800 points multiplied by your current level, and the level advances every ten cleared lines."
         }
       ],
       "playNotes": [
@@ -1164,12 +1176,14 @@
       "strategyTips": [
         "Start from low-number areas and expand safe zones.",
         "Flag obvious mines before opening nearby unknown tiles.",
-        "Use empty reveals to create bigger safe regions."
+        "Use empty reveals to create bigger safe regions.",
+        "Subtract neighboring flags from each exposed clue number to spot reduced 1-1 and 1-2 wall deductions without guessing."
       ],
       "commonMistakes": [
         "Guessing before reading nearby numbers.",
         "Leaving flag mode on by accident.",
-        "Opening around a number before matching its mine count."
+        "Opening around a number before matching its mine count.",
+        "Opening directly in a corner on move one, which protects only four squares instead of the nine-square interior opening."
       ],
       "faq": [
         {
@@ -1179,6 +1193,10 @@
         {
           "question": "Does it use random mines?",
           "answer": "Each new round creates a fresh board after the first reveal, while keeping the opening safe."
+        },
+        {
+          "question": "How does flag protection work when switching back to Reveal mode?",
+          "answer": "Any square marked with a flag stays locked against accidental reveal clicks until you explicitly unflag it, and the board caps flags at the total mine count so you cannot over-flag."
         }
       ],
       "testedOn": [
@@ -1233,12 +1251,14 @@
       "strategyTips": [
         "Check each row before placing a number.",
         "Use the 3x3 boxes to narrow choices.",
-        "When a row, column, or 3x3 box has only one empty cell, place the only missing digit before evaluating harder candidates."
+        "When a row, column, or 3x3 box has only one empty cell, place the only missing digit before evaluating harder candidates.",
+        "Keep pencil notes selective by marking two-cell candidate pairs inside 3x3 boxes so locked pairs and pointing lines stand out clearly."
       ],
       "commonMistakes": [
         "Guessing before checking the column.",
         "Ignoring the 3x3 box rule.",
-        "Leaving a wrong number instead of resetting quickly."
+        "Leaving a wrong number instead of resetting quickly.",
+        "Continuing to place numbers after an orange duplicate conflict appears instead of stepping back immediately with Undo."
       ],
       "faq": [
         {
@@ -1248,6 +1268,10 @@
         {
           "question": "What happens when Sudoku Sprint finds a conflict?",
           "answer": "A duplicate in the selected row, column, or 3x3 box is highlighted in orange so it can be corrected without restarting the puzzle."
+        },
+        {
+          "question": "How do pencil notes and Undo work together in Sudoku Sprint?",
+          "answer": "Press N or tap Notes to toggle candidate marks inside empty cells, and use Undo or Ctrl/Cmd+Z to restore either previous numbers or previous pencil notes step by step."
         }
       ],
       "testedOn": [
@@ -1365,12 +1389,14 @@
       "strategyTips": [
         "Start with common vowels.",
         "Try frequent letters like R, S, T, L, and N.",
-        "Use revealed positions before guessing rare letters."
+        "Use revealed positions before guessing rare letters.",
+        "Open with high-frequency vowels and structural consonants like E, A, R, S, T, and N before guessing rare letters from a hunch."
       ],
       "commonMistakes": [
         "Guessing rare letters first.",
         "Skipping vowels too long.",
-        "Repeating a letter mentally after it is already disabled."
+        "Repeating a letter mentally after it is already disabled.",
+        "Ignoring the word length and theme clue on the final two blanks when several similar endings look possible."
       ],
       "faq": [
         {
@@ -1380,6 +1406,10 @@
         {
           "question": "Can I play without a keyboard?",
           "answer": "Yes. The letter grid is fully clickable and touch-friendly."
+        },
+        {
+          "question": "What happens to my Hangman streak if I skip a word?",
+          "answer": "Clicking Skip word during an active round immediately resets your current winning streak to zero, while your highest saved device streak stays recorded."
         }
       ],
       "playNotes": [
@@ -1439,12 +1469,14 @@
       "strategyTips": [
         "Keep at least one empty tube open when possible.",
         "Move colors only when they create a longer matching stack.",
-        "Avoid burying a color you need soon."
+        "Avoid burying a color you need soon.",
+        "Use the numbered layer badges alongside the colors to spot which color already has three exposed blocks ready to finish a tube."
       ],
       "commonMistakes": [
         "Using every available empty space before the mixed colors have a clear destination.",
         "Moving a color just because it is legal.",
-        "Breaking a nearly completed tube."
+        "Breaking a nearly completed tube.",
+        "Pouring single blocks back and forth between matching tops without uncovering any buried layer underneath."
       ],
       "faq": [
         {
@@ -1454,6 +1486,10 @@
         {
           "question": "How do I win?",
           "answer": "Sort each tube so it is either empty or filled with one color."
+        },
+        {
+          "question": "Can every Color Sort level be solved without restarting?",
+          "answer": "Every level is generated through verified reverse moves from a solved arrangement, so Undo lets you back out of dead-end branches and reach the solution cleanly."
         }
       ],
       "testedOn": [
@@ -1503,12 +1539,14 @@
       "strategyTips": [
         "Tap lightly and early instead of waiting until the bird drops too far.",
         "Aim for the center of each gap.",
-        "Use small rhythm corrections rather than panic tapping."
+        "Use small rhythm corrections rather than panic tapping.",
+        "Time short rhythm taps slightly before reaching the lower edge of the next gap so gravity never builds downward momentum."
       ],
       "commonMistakes": [
         "Holding a tap rhythm that ignores the next gap.",
         "Tapping too late near the bottom of the field.",
-        "Overcorrecting after one low pass."
+        "Overcorrecting after one low pass.",
+        "Double-tapping in panic near high gaps, which launches the bird straight into the upper pipe lip or ceiling."
       ],
       "faq": [
         {
@@ -1518,6 +1556,10 @@
         {
           "question": "Is this using Flappy Bird assets?",
           "answer": "No. It is a simple local arcade implementation using original shapes."
+        },
+        {
+          "question": "Does Flappy Dash pause automatically when I switch browser tabs?",
+          "answer": "Yes. Leaving the browser tab or blurring the window pauses flight automatically with no sudden resume drop, and you can also press P at any time."
         }
       ],
       "playNotes": [
@@ -1577,12 +1619,14 @@
       "strategyTips": [
         "Keep pieces connected so they can protect each other.",
         "Look for jump threats before making a simple move.",
-        "Do not move every piece to the edge too early."
+        "Do not move every piece to the edge too early.",
+        "Hold at least two defenders on your back rank while advancing connected diagonal pairs toward the four central dark squares."
       ],
       "commonMistakes": [
         "Selecting the wrong color during the opponent turn.",
         "Missing a simple jump capture.",
-        "Moving a piece that opens a capture lane."
+        "Moving a piece that opens a capture lane.",
+        "Forgetting that crowning a king on the far edge ends your turn immediately, even if another capture would have been adjacent."
       ],
       "faq": [
         {
@@ -1592,6 +1636,10 @@
         {
           "question": "Can two people play?",
           "answer": "Yes. Orange and Cyan alternate turns on the same device in local two-player mode."
+        },
+        {
+          "question": "When does a Checkers Lite match end in a draw?",
+          "answer": "Under American rules in this build, a game is declared a draw if the exact same board position repeats three times or after 40 moves per side without a capture or king promotion."
         }
       ],
       "testedOn": [
