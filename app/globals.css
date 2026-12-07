@@ -1,12 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #020617;
-  --foreground: #f8fafc;
+  --background: #e8f0f8;
+  --foreground: #0f172a;
   --font-body:
     "Avenir Next", "Segoe UI", "Trebuchet MS", "Helvetica Neue", sans-serif;
   --font-heading:
     "Avenir Next Condensed", "Trebuchet MS", "Arial Narrow", sans-serif;
+}
+
+html[data-theme="dark"] {
+  --background: #0b1222;
+  --foreground: #f8fafc;
 }
 
 @theme inline {
@@ -26,11 +31,19 @@ html {
 
 body {
   background:
-    radial-gradient(circle at 12% -8%, rgba(34, 211, 238, 0.18), transparent 34rem),
-    radial-gradient(circle at 88% 8%, rgba(249, 115, 22, 0.14), transparent 30rem),
-    linear-gradient(180deg, #030712 0%, #050816 42%, #020617 100%);
+    radial-gradient(circle at 8% -4%, rgba(14, 165, 233, 0.18), transparent 34rem),
+    radial-gradient(circle at 92% 6%, rgba(99, 102, 241, 0.12), transparent 32rem),
+    linear-gradient(180deg, #e7eff8 0%, #edf3fa 48%, #e2ebf6 100%);
   color: var(--foreground);
   font-family: var(--font-body), sans-serif;
+}
+
+html[data-theme="dark"] body {
+  background:
+    radial-gradient(circle at 12% -8%, rgba(34, 211, 238, 0.2), transparent 36rem),
+    radial-gradient(circle at 88% 8%, rgba(249, 115, 22, 0.16), transparent 32rem),
+    linear-gradient(180deg, #0b1222 0%, #0f172a 45%, #09101f 100%);
+  color: #f8fafc;
 }
 
 h1,
@@ -52,6 +65,11 @@ button {
 }
 
 ::selection {
+  background: rgba(14, 165, 233, 0.28);
+  color: #0f172a;
+}
+
+html[data-theme="dark"] ::selection {
   background: rgba(34, 211, 238, 0.35);
   color: white;
 }
@@ -63,6 +81,12 @@ body::before {
   pointer-events: none;
   content: "";
   background:
+    radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.08), transparent 44rem);
+  opacity: 0.7;
+}
+
+html[data-theme="dark"] body::before {
+  background:
     repeating-linear-gradient(
       to bottom,
       rgba(255, 255, 255, 0.045) 0,
@@ -70,8 +94,8 @@ body::before {
       transparent 1px,
       transparent 7px
     ),
-    radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.12), transparent 42rem);
-  opacity: 0.58;
+    radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.14), transparent 42rem);
+  opacity: 0.55;
   mask-image: linear-gradient(to bottom, black, transparent 78%);
 }
 
@@ -82,9 +106,255 @@ body::after {
   pointer-events: none;
   content: "";
   background:
-    radial-gradient(circle at 22% 18%, rgba(34, 211, 238, 0.1), transparent 18rem),
-    radial-gradient(circle at 76% 32%, rgba(251, 146, 60, 0.08), transparent 18rem);
+    radial-gradient(circle at 20% 16%, rgba(56, 189, 248, 0.07), transparent 22rem),
+    radial-gradient(circle at 80% 28%, rgba(99, 102, 241, 0.06), transparent 22rem);
+}
+
+html[data-theme="dark"] body::after {
+  background:
+    radial-gradient(circle at 22% 18%, rgba(34, 211, 238, 0.12), transparent 18rem),
+    radial-gradient(circle at 76% 32%, rgba(251, 146, 60, 0.09), transparent 18rem);
   mix-blend-mode: screen;
+}
+
+/* ==========================================================================
+   Daylight Light Theme (Default) — preserves [data-keep-dark] game consoles
+   and colorful card preview banners so gameplay stays vivid & high-contrast
+   ========================================================================== */
+
+html:not([data-theme="dark"]) :is(
+  .bg-slate-950,
+  .bg-\[\#020617\]
+):not([data-keep-dark]):not([data-keep-dark] *) {
+  background-color: transparent;
+}
+
+html:not([data-theme="dark"]) :is(
+  header,
+  footer
+):not([data-keep-dark]) {
+  background-color: rgba(255, 255, 255, 0.88);
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow: 0 8px 26px rgba(15, 23, 42, 0.06);
+}
+
+/* Layer 2: Crisp elevated content cards over mist-blue canvas */
+html:not([data-theme="dark"]) :is(
+  [class*="bg-[#0a0d18]"],
+  [class*="bg-[#080b16]"],
+  [class*="bg-[#070a16]"],
+  [class*="bg-[#030712]"],
+  [class*="bg-slate-900"],
+  [class*="bg-slate-950/"]
+):not([data-keep-dark]):not([data-keep-dark] *):not(header):not(footer) {
+  background-color: #ffffff;
+  box-shadow:
+    0 12px 32px rgba(15, 23, 42, 0.07),
+    0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+/* Layer 1: Soft sky-to-indigo tinted Hero & Page Header banners for strong hierarchy */
+html:not([data-theme="dark"]) :is(
+  .bg-\[\#070a16\],
+  article > header,
+  main > section:first-child:not(:has([data-game-surface-root]))[class*="rounded-"]
+):not([data-keep-dark]):not([data-keep-dark] *) {
+  background: linear-gradient(135deg, #ffffff 0%, #eaf5ff 52%, #eef2ff 100%);
+  border-color: rgba(14, 165, 233, 0.24);
+  box-shadow:
+    0 18px 46px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Editorial guide & list cards (without dark preview banner) get a subtle top sky accent */
+html:not([data-theme="dark"]) article[class*="rounded-"]:not(:has([data-keep-dark])):not(:has(> header)) {
+  background: linear-gradient(180deg, #ffffff 0%, #fafdff 100%);
+  box-shadow:
+    inset 0 3px 0 #38bdf8,
+    0 10px 26px rgba(15, 23, 42, 0.07);
+}
+
+html:not([data-theme="dark"]) article[class*="rounded-"]:not(:has([data-keep-dark])):not(:has(> header)):hover {
+  box-shadow:
+    inset 0 3px 0 #0284c7,
+    0 16px 36px rgba(14, 165, 233, 0.14);
+}
+
+/* Layer 3: Clearly recessed nested sub-blocks inside white cards */
+html:not([data-theme="dark"]) :is(
+  .bg-white\/5,
+  .bg-white\/\[0\.04\],
+  .bg-white\/\[0\.045\],
+  .bg-white\/\[0\.055\],
+  .bg-white\/\[0\.035\]
+):not([data-keep-dark]):not([data-keep-dark] *) {
+  background-color: #edf3fa;
+}
+
+/* Nested cards inside a white card stay subtly tinted instead of white-on-white */
+html:not([data-theme="dark"]) :is(section, article, aside) [class*="bg-slate-950/"]:not([data-keep-dark]):not([data-keep-dark] *) {
+  background-color: #f0f5fc;
+  box-shadow: none;
+}
+
+html:not([data-theme="dark"]) :is(
+  .bg-cyan-300\/10,
+  .bg-cyan-300\/\[0\.055\],
+  .bg-cyan-400\/10
+):not([data-keep-dark]):not([data-keep-dark] *) {
+  background-color: #e0f2fe;
+}
+
+html:not([data-theme="dark"]) .bg-orange-300\/10:not([data-keep-dark]):not([data-keep-dark] *) {
+  background-color: #eff6ff;
+}
+
+html:not([data-theme="dark"]) :is(
+  .hover\:bg-orange-300\/\[0\.08\]:hover,
+  .hover\:bg-orange-300\/15:hover,
+  .hover\:bg-cyan-300\/10:hover
+):not([data-keep-dark]):not([data-keep-dark] *) {
+  background-color: #e0f2fe;
+}
+
+html:not([data-theme="dark"]) :is(
+  .border-white\/8,
+  .border-white\/10,
+  .border-white\/12,
+  .border-white\/15,
+  .border-cyan-100\/10,
+  .border-cyan-100\/12,
+  .border-cyan-100\/15,
+  .border-cyan-100\/20,
+  .border-cyan-200\/10,
+  .border-cyan-200\/12,
+  .border-cyan-200\/14,
+  .border-cyan-200\/15,
+  .border-cyan-200\/20,
+  .border-orange-200\/15,
+  .border-orange-200\/20
+):not([data-keep-dark]):not([data-keep-dark] *) {
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+html:not([data-theme="dark"]) :is(
+  .hover\:border-orange-200\/30:hover,
+  .hover\:border-cyan-200\/28:hover,
+  .hover\:border-cyan-200\/30:hover,
+  .hover\:border-cyan-200\/40:hover
+):not([data-keep-dark]):not([data-keep-dark] *) {
+  border-color: rgba(2, 132, 199, 0.35);
+}
+
+html:not([data-theme="dark"]) .text-white:not([data-keep-dark]):not([data-keep-dark] *) {
+  color: #0f172a;
+}
+
+html:not([data-theme="dark"]) :is(
+  .text-slate-100,
+  .text-slate-200,
+  .text-slate-300
+):not([data-keep-dark]):not([data-keep-dark] *) {
+  color: #334155;
+}
+
+html:not([data-theme="dark"]) .text-slate-400:not([data-keep-dark]):not([data-keep-dark] *) {
+  color: #475569;
+}
+
+html:not([data-theme="dark"]) :is(
+  .text-cyan-50\/80,
+  .text-cyan-100,
+  .text-cyan-100\/70,
+  .text-cyan-100\/75,
+  .text-cyan-100\/80,
+  .text-cyan-200,
+  .text-cyan-200\/25,
+  .text-cyan-200\/65,
+  .text-cyan-200\/70,
+  .text-cyan-200\/75,
+  .text-cyan-300
+):not([data-keep-dark]):not([data-keep-dark] *) {
+  color: #0369a1;
+}
+
+html:not([data-theme="dark"]) :is(
+  .text-orange-100,
+  .text-orange-100\/75,
+  .text-orange-200,
+  .text-orange-200\/50,
+  .text-orange-200\/70,
+  .text-orange-200\/75,
+  .text-orange-200\/80
+):not([data-keep-dark]):not([data-keep-dark] *) {
+  color: #2563eb;
+}
+
+html:not([data-theme="dark"]) :is(
+  .group:hover .group-hover\:text-orange-100,
+  .hover\:text-cyan-100:hover
+):not([data-keep-dark]):not([data-keep-dark] *) {
+  color: #1d4ed8;
+}
+
+html:not([data-theme="dark"]) :is(
+  .text-lime-200,
+  .text-lime-200\/70,
+  .text-lime-300,
+  .text-emerald-200,
+  .text-emerald-300
+):not([data-keep-dark]):not([data-keep-dark] *) {
+  color: #047857;
+}
+
+html:not([data-theme="dark"]) :is(
+  .text-amber-100,
+  .text-amber-200,
+  .text-amber-300
+):not([data-keep-dark]):not([data-keep-dark] *) {
+  color: #b45309;
+}
+
+html:not([data-theme="dark"]) :is(
+  .text-fuchsia-200,
+  .text-fuchsia-200\/70,
+  .text-rose-200,
+  .text-rose-200\/70
+):not([data-keep-dark]):not([data-keep-dark] *) {
+  color: #7e22ce;
+}
+
+html:not([data-theme="dark"]) :is(
+  a.hover\:text-white:hover,
+  button.hover\:text-white:hover
+):not([data-keep-dark]):not([data-keep-dark] *) {
+  color: #0284c7;
+}
+
+html:not([data-theme="dark"]) :is(
+  input,
+  textarea,
+  select
+):not([data-keep-dark]):not([data-keep-dark] *) {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #cbd5e1;
+}
+
+html:not([data-theme="dark"]) table thead tr:not([data-keep-dark] *) {
+  background-color: #f1f5f9;
+}
+
+html:not([data-theme="dark"]) table tbody tr:not([data-keep-dark] *) {
+  border-color: #e2e8f0;
+}
+
+html:not([data-theme="dark"]) .shadow-\[0_34px_100px_rgba\(2\,6\,23\,0\.62\)\]:not([data-keep-dark]):not([data-keep-dark] *) {
+  box-shadow: 0 20px 55px rgba(15, 23, 42, 0.08);
+}
+
+html:not([data-theme="dark"]) .shadow-\[0_30px_80px_rgba\(2\,6\,23\,0\.48\)\]:not([data-keep-dark]):not([data-keep-dark] *) {
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
 }
 
 .turbo-scanline {
@@ -188,12 +458,35 @@ body::after {
   );
 }
 
+@keyframes signal-beam-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.signal-beam-flow {
+  stroke-dasharray: 10 26;
+  animation: signal-beam-flow 0.9s linear infinite;
+}
+
+.signal-pcb-surface {
+  background-color: #07111e;
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(34, 211, 238, 0.08), transparent 65%),
+    radial-gradient(rgba(56, 189, 248, 0.1) 1px, transparent 1px);
+  background-size: 100% 100%, 16px 16px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .patrol-siren-red,
   .patrol-siren-blue,
   .patrol-exit-chevron,
   .patrol-car-exit,
-  .patrol-victory-in {
+  .patrol-victory-in,
+  .signal-beam-flow {
     animation: none;
   }
 }

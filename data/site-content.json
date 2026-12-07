@@ -1729,6 +1729,87 @@
         "label": "Traffic Puzzle Games"
       },
       "lastChecked": "November 11, 2026"
+    },
+    {
+      "slug": "signal-relay",
+      "editorialTier": "A",
+      "title": "Signal Relay",
+      "category": "brain",
+      "summary": "Rotate mirrors and prism splitters to route glowing laser beams into every optical receiver.",
+      "description": "Signal Relay is an original laser-and-mirror circuit puzzle with 60 solver-verified boards across four escalating chapters plus a Daily Circuit challenge. Each tap flips a diagonal mirror or prism splitter between its two reflection angles, updating every beam path in real time. Early 6x6 levels teach clean reflections around walls, medium stages introduce beam splitters that feed multiple receivers simultaneously, hard 7x7 circuits add bolted fixed mirrors, and expert boards cross cyan and amber beams through color-selective optical filters.",
+      "instructions": [
+        "Click or tap any rotatable mirror or prism splitter to flip its angle between / and \\.",
+        "Trace each emitter beam across mirrors, splitters, and filters until every optical receiver glows simultaneously.",
+        "Match the solver-verified par click count to earn three stars across all 60 circuits and the Daily Circuit."
+      ],
+      "tags": [
+        "Laser Puzzle",
+        "Optical Logic",
+        "Daily Challenge"
+      ],
+      "featured": true,
+      "featuredPriority": 142,
+      "trendingScore": 96,
+      "difficulty": "Medium",
+      "difficultyRange": "Easy–Expert",
+      "playersLabel": "Single player",
+      "status": "live",
+      "estimatedSession": "3 minutes",
+      "componentKey": "signal-relay",
+      "playMode": "internal",
+      "heroGradient": "from-cyan-400 via-sky-600 to-slate-900",
+      "seoTitle": "Signal Relay - Free Laser & Mirror Circuit Puzzle | TurboArcade",
+      "seoDescription": "Play Signal Relay free in your browser. Rotate mirrors, split laser beams, cross dual-color filters across 60 solver-verified circuits, and solve the Daily Circuit.",
+      "controls": [
+        "Desktop: click any rotatable mirror or prism splitter to flip it, or use Arrow keys with Space/Enter; press U for Undo, R for Restart, and H for Hint.",
+        "Mobile: tap any mirror or prism splitter directly on the circuit board to flip its angle immediately."
+      ],
+      "bestFor": [
+        "Players who love crisp visual deduction where every click updates the full laser path immediately.",
+        "Daily puzzle fans looking for a deterministic Daily Circuit with streak tracking and shareable results.",
+        "Logic players who enjoy progressing from single-beam reflections to dual-color optical filters."
+      ],
+      "playNotes": [
+        "All 60 Signal Relay circuits are checked by the built-in minimum-click solver so every board starts unsolved and has an exact par click count.",
+        "Prism splitters transmit the incoming ray straight ahead while also reflecting a perpendicular copy, and cyclic beam paths are safely terminated without lag.",
+        "Best click totals, three-star ratings, and Daily Circuit streaks are saved locally in your browser without requiring an account."
+      ],
+      "strategyTips": [
+        "Trace backward from an unpowered receiver along open rows and columns to see which mirror or splitter must point into it.",
+        "Set prism splitters before adjusting downstream mirrors so you can see both the straight-through and reflected branches at once.",
+        "On Hard 7x7 circuits, read the bolted fixed mirrors first—they cannot rotate, so they anchor the only viable direction through that corridor.",
+        "On Expert Dual Spectrum boards, route each colored beam through its matching color filter first and verify that a shared mirror does not deflect the second color off-target."
+      ],
+      "commonMistakes": [
+        "Flipping mirrors near the emitter repeatedly without checking which angle the final receiver actually needs.",
+        "Confusing solid silver mirrors with translucent diamond prism splitters, which always keep a straight-through ray active.",
+        "Forgetting that receivers absorb incoming beams, so placing a beam into one receiver blocks anything positioned behind it.",
+        "Ignoring color filters on Expert boards and routing an amber beam directly into a cyan-only optical gate."
+      ],
+      "faq": [
+        {
+          "question": "How is a prism splitter different from a regular mirror in Signal Relay?",
+          "answer": "A regular mirror reflects 100% of the incoming laser by 90 degrees, while a prism splitter both reflects the beam by 90 degrees and lets a second copy pass straight through."
+        },
+        {
+          "question": "What do bolted mirrors and color filters do on later circuits?",
+          "answer": "Bolted mirrors are locked in place and cannot be rotated, acting as fixed structural turns. Color filters allow matching cyan or amber lasers to pass straight through while blocking the opposite color."
+        },
+        {
+          "question": "How does the Daily Circuit challenge work?",
+          "answer": "Every UTC day, Signal Relay selects one shared circuit from chapters two through four and tracks your local completion streak when you power all receivers."
+        }
+      ],
+      "testedOn": [
+        "Desktop mouse and keyboard",
+        "Mobile tap controls",
+        "Tablet-size viewport"
+      ],
+      "relatedHub": {
+        "href": "/categories/brain",
+        "label": "Brain Games"
+      },
+      "lastChecked": "November 11, 2026"
     }
   ]
 }

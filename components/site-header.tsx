@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import { ThemeToggle } from "@/components/theme-toggle";
+
 type SiteHeaderProps = {
   brandName: string;
   compactGameHeader?: boolean;
@@ -53,25 +55,28 @@ export function SiteHeader({ brandName, compactGameHeader = false }: SiteHeaderP
             </p>
           </div>
         </Link>
-        {compactGameHeader && (
-          <Link
-            href="/games"
-            className="rounded-full border border-cyan-100/15 bg-cyan-300/10 px-3 py-1.5 text-sm font-semibold text-cyan-100 md:hidden"
-          >
-            All Games
-          </Link>
-        )}
-        <nav className="hidden items-center gap-6 md:flex">
-          {navItems.map((item) => (
+        <div className="flex items-center gap-3">
+          {compactGameHeader && (
             <Link
-              key={item.href}
-              href={item.href}
-              className="rounded-full px-3 py-1.5 text-sm font-semibold text-cyan-50/80 transition hover:bg-cyan-300/10 hover:text-cyan-100"
+              href="/games"
+              className="rounded-full border border-cyan-100/15 bg-cyan-300/10 px-3 py-1.5 text-sm font-semibold text-cyan-100 md:hidden"
             >
-              {item.label}
+              All Games
             </Link>
-          ))}
-        </nav>
+          )}
+          <nav className="hidden items-center gap-5 md:flex">
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="rounded-full px-3 py-1.5 text-sm font-semibold text-cyan-50/80 transition hover:bg-cyan-300/10 hover:text-cyan-100"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+          <ThemeToggle />
+        </div>
       </div>
       {!compactGameHeader && (
         <nav

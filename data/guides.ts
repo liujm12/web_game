@@ -66,6 +66,10 @@ const guideVerificationNotes = {
     "Checked the current Color Sort build across numbered four-layer tubes, two-buffer empty tubes at level start, matching-top-color pour rules, verified reverse-move level generation, and Undo and Reset recovery controls.",
   "word-hunt-and-hangman-pattern-guide":
     "Checked the current 8x8 eight-direction Word Hunt build (six hidden themed words, start-to-end letter selection, three-hint 100-point tradeoff) alongside Hangman's themed clues, A-Z keyboard and tap controls, and Easy (8), Normal (6), and Hard (5) miss limits.",
+  "signal-relay-laser-mirror-basics":
+    "Checked the current 60-level Signal Relay build across 6x6 and 7x7 boards, verifying binary mirror reflections (/ and \\), wall absorption, minimum-click solver par ratings, Undo/Restart/Hint controls, and keyboard arrow-plus-Space rotation.",
+  "signal-relay-splitters-and-dual-beams":
+    "Checked Signal Relay Chapters 2 through 4 (Levels 16-60) and the Daily Circuit mode, verifying diamond prism splitter dual-ray branching, bolted fixed mirrors, cyan and amber emitters, color-selective filters, and loop-safe beam tracing.",
 } as const;
 
 function verifiedGuide(
@@ -1118,6 +1122,134 @@ export const guides: GameGuide[] = [
           "Re-read the clue whenever two or more words match the revealed pattern.",
           "Check already-guessed letters on the A–Z keyboard so you mentally filter impossible endings.",
           "Avoid Skip word unless you are genuinely starting a fresh streak run.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "signal-relay-laser-mirror-basics",
+    title: "Signal Relay Laser Mirror Basics",
+    eyebrow: "Optical logic guide",
+    summary: "Learn how to trace Signal Relay beams backward from receivers, spot forced mirror angles, and finish Chapter 1 circuits in par clicks.",
+    readTime: "6 min read",
+    ...verifiedGuide("signal-relay-laser-mirror-basics", "November 28, 2026"),
+    relatedGameSlugs: ["signal-relay"],
+    relatedGuideSlugs: ["signal-relay-splitters-and-dual-beams"],
+    relatedHub: {
+      href: "/categories/brain",
+      label: "Brain Games",
+    },
+    sections: [
+      {
+        heading: "1. Read the emitter ray and trace backward from the receiver",
+        paragraphs: [
+          "Every Signal Relay puzzle starts with at least one fixed laser emitter firing a continuous beam straight across a 6x6 or 7x7 circuit grid. Because each rotatable mirror only toggles between two 45-degree angles (/ and \\), you never have to guess among four rotations—every mirror has only one alternate state.",
+          "Instead of flipping mirrors blindly from the emitter outward, glance at the target receiver first. Trace straight north, south, east, and west from that receiver until you hit a mirror or a wall. On most Chapter 1 boards, only one or two mirrors even share a row or column with the receiver, which immediately locks in the final reflection angle.",
+        ],
+        tips: [
+          "Scan the four orthogonal lines radiating out of each unpowered receiver before your first click.",
+          "Check walls around the receiver—walls eliminate impossible entry directions immediately.",
+          "Remember that tapping a mirror twice returns it to its starting angle, so count deliberate flips rather than experimenting randomly.",
+        ],
+      },
+      {
+        heading: "2. Use dead-end borders to eliminate wrong mirror angles",
+        paragraphs: [
+          "When a laser strikes a mirror, one angle sends it cleanly toward another optical component while the opposite angle often fires straight into a dark wall block or off the edge of the board. Spot those border-exit angles quickly: any orientation that dumps the beam into an empty edge without hitting a receiver or mirror can be ruled out on sight.",
+          "Working inward from both ends—the fixed emitter beam on one side and the forced receiver approach on the other—turns a four-mirror circuit into one or two clean connecting turns.",
+        ],
+        tips: [
+          "Eliminate any mirror angle that sends the beam directly off the board edge with no target in that lane.",
+          "Notice that a 6x6 board keeps distances short, so you can mentally trace two reflections ahead before tapping.",
+          "On desktop, use Arrow keys to step across cells and Space or Enter to flip the highlighted mirror.",
+        ],
+      },
+      {
+        heading: "3. Protect your par click count for three-star clears",
+        paragraphs: [
+          "Signal Relay grades every completed circuit against an exact solver-verified par click count. Finishing at or below par awards three gold stars, finishing within two extra clicks earns two stars, and any completion still unlocks progress and records your local best.",
+          "Because flipping the same mirror back and forth adds two clicks to your total, treat Undo as your planning tool rather than toggling back and forth on the board. If a branch turns out to be a dead end, click Undo or Restart to keep your final click count sharp.",
+        ],
+        tips: [
+          "Use Undo immediately if a flip sends the laser into a wall instead of clicking the mirror a second time.",
+          "Watch the Clicks and Par counters in the top bar before making speculative turns.",
+          "Click Hint if you get stuck—the built-in solver highlights an exact mirror from the minimum-click solution.",
+        ],
+      },
+      {
+        heading: "4. Build habits that carry into prism splitters and 7x7 boards",
+        paragraphs: [
+          "Chapter 1 (Levels 1 through 15) builds visual speed with single cyan beams before Chapter 2 introduces diamond prism splitters and Chapter 3 scales up to 7x7 grids with bolted mirrors. Mastering backward receiver scanning now makes multi-branch circuits feel natural instead of overwhelming.",
+          "Once you consistently clear Levels 10 through 15 at par, try the Daily Circuit button at the bottom of the board to test your pattern recognition on a shared mid-to-late circuit.",
+        ],
+        tips: [
+          "Finish Chapter 1 at three stars before tackling multi-receiver boards.",
+          "Use the level map to revisit any two-star board and shave off extra flips.",
+          "Check the optical legend below the grid whenever a new component appears in a later chapter.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "signal-relay-splitters-and-dual-beams",
+    title: "Signal Relay Splitters and Dual Beams",
+    eyebrow: "Advanced circuit strategy",
+    summary: "Master diamond prism splitters, bolted fixed mirrors, and cyan-amber optical filters across Chapters 2, 3, and 4 of Signal Relay.",
+    readTime: "7 min read",
+    ...verifiedGuide("signal-relay-splitters-and-dual-beams", "November 28, 2026"),
+    relatedGameSlugs: ["signal-relay"],
+    relatedGuideSlugs: ["signal-relay-laser-mirror-basics"],
+    relatedHub: {
+      href: "/categories/brain",
+      label: "Brain Games",
+    },
+    sections: [
+      {
+        heading: "1. Orient prism splitters first so both branches stay visible",
+        paragraphs: [
+          "Starting on Level 16, Signal Relay introduces translucent diamond prism splitters. Unlike a solid mirror that bends 100% of incoming light, a prism splitter always sends one beam straight through while reflecting a second copy 90 degrees left or right depending on its / or \\ angle.",
+          "Because the straight-through ray never changes direction when you flip a splitter, your only decision at a splitter is which side receives the reflected branch. Set splitters first—seeing both active branches illuminated across the dark board makes every downstream mirror alignment obvious.",
+        ],
+        tips: [
+          "Verify whether the straight-through ray already points toward a useful mirror or receiver.",
+          "Flip the splitter only to aim its 90-degree side branch toward the remaining unpowered sector of the board.",
+          "Remember that receivers absorb beams, so two receivers in the same straight line usually need separate branches rather than one collinear ray.",
+        ],
+      },
+      {
+        heading: "2. Anchor 7x7 Hard circuits around bolted fixed mirrors",
+        paragraphs: [
+          "Chapter 3 (Levels 31 through 45) expands the grid to 7x7 and adds bolted mirrors marked with four metallic corner pins. These mirrors cannot be rotated, which actually narrows the puzzle's search space once you read them properly.",
+          "Every bolted mirror defines a permanent 90-degree turn. If a bolted mirror shares a lane with a receiver or another fixed obstacle, trace through it first to see which direction light must enter it—then route your rotatable mirrors and splitters to feed that exact entry side.",
+        ],
+        tips: [
+          "Inspect every bolted mirror before clicking anything on a 7x7 board.",
+          "Trace both entry directions of a bolted mirror to spot which one exits into a wall and can be ignored.",
+          "Use bolted mirrors as reliable landmarks when chaining two or three splitters across four receivers.",
+        ],
+      },
+      {
+        heading: "3. Separate cyan and amber lasers with color filters",
+        paragraphs: [
+          "Chapter 4 (Levels 46 through 60) introduces dual-spectrum circuits with both cyan and amber emitters, color-matched receivers, and dashed optical filters. A cyan filter lets cyan beams pass cleanly while blocking amber beams; an amber filter does the exact opposite.",
+          "When two colored beams cross on open cells, they pass right through each other without interfering. Conflicts only occur when both beams hit the same mirror or splitter, or when a wrong-color beam strikes a filter. Solve the more constrained color first—usually the one forced through a narrow filter corridor—then weave the second spectrum around it.",
+        ],
+        tips: [
+          "Check each filter's color and locate the matching emitter right away.",
+          "Never assume a mirror belongs to only one color—on Expert boards, one diagonal mirror often reflects cyan from one side and amber from the opposite side.",
+          "Watch the Relays counter in the HUD to confirm each receiver matches its own beam color.",
+        ],
+      },
+      {
+        heading: "4. Sharpen consistency with the Daily Circuit",
+        paragraphs: [
+          "Once you understand splitters, bolted turns, and color filters, the Daily Circuit gives you a fresh deterministic challenge every UTC day drawn from Chapters 2 through 4. Completing it builds a local streak counter and generates a clean shareable result card with your click count, par, and direct level link.",
+          "Treat the Daily Circuit as a single-pass accuracy check: read all fixed landmarks, align splitters, lock in final receiver turns, and aim for three stars without relying on hints.",
+        ],
+        tips: [
+          "Read fixed mirrors and filters before making your first click on the Daily Circuit.",
+          "Use Copy result after a three-star clear to challenge friends to match your click count on the exact same level.",
+          "If a dual-spectrum board gets tangled mid-solve, hit Restart rather than stacking undoable extra clicks.",
         ],
       },
     ],

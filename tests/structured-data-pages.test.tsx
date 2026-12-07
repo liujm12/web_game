@@ -49,7 +49,7 @@ describe("structured data page integration", () => {
       (entry: Record<string, unknown>) => entry["@type"] === "ItemList",
     );
 
-    expect(allGamesList.numberOfItems).toBe(20);
+    expect(allGamesList.numberOfItems).toBe(21);
     expect(categoryList.numberOfItems).toBeGreaterThan(0);
     expect(
       categoryList.itemListElement.every(

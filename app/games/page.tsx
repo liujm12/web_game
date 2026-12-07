@@ -38,71 +38,43 @@ export default async function AllGamesPage() {
         })}
       />
       <SiteHeader brandName={content.site.brandName} />
-      <main className="mx-auto max-w-7xl px-6 py-12 lg:px-10">
-        <section className="rounded-[36px] border border-white/10 bg-slate-900/75 p-8">
+      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
+        <section className="rounded-[28px] border border-white/10 bg-slate-900/75 px-5 py-5 sm:px-7 sm:py-6">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-cyan-200/70">
-                All games
+                All games · {publicGames.length} playable titles
               </p>
-              <h1 className="mt-3 text-4xl font-semibold tracking-tight text-white md:text-5xl">
+              <h1 className="mt-2 text-3xl font-black tracking-tight text-white sm:text-4xl">
                 A curated catalog of playable browser games
               </h1>
             </div>
-            <p className="max-w-2xl text-sm leading-7 text-slate-400">
-              Start with eight games that have the strongest original mechanics,
-              guides, screenshots, and practical play guidance. The remaining games
-              are grouped by play style instead of mixed into one oversized grid.
+            <p className="max-w-xl text-sm leading-6 text-slate-400">
+              Start with nine games that have the strongest original mechanics,
+              guides, screenshots, and practical play guidance.
             </p>
-          </div>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            <div className="rounded-[24px] border border-white/10 bg-white/5 p-5">
-              <p className="text-xs uppercase tracking-[0.24em] text-orange-200/70">
-                Core games
-              </p>
-              <p className="mt-3 text-3xl font-semibold text-white">{coreGames.length}</p>
-            </div>
-            <div className="rounded-[24px] border border-white/10 bg-white/5 p-5">
-              <p className="text-xs uppercase tracking-[0.24em] text-cyan-200/70">
-                More tested games
-              </p>
-              <p className="mt-3 text-3xl font-semibold text-white">
-                {secondaryGames.length}
-              </p>
-            </div>
-            <div className="rounded-[24px] border border-white/10 bg-white/5 p-5">
-              <p className="text-xs uppercase tracking-[0.24em] text-fuchsia-200/70">
-                Categories
-              </p>
-              <p className="mt-3 text-3xl font-semibold text-white">
-                {content.categories.length}
-              </p>
-            </div>
           </div>
         </section>
 
-        <section className="mt-10 rounded-[30px] border border-white/10 bg-slate-900/65 p-6">
-          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <section className="mt-6">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-orange-200/70">
                 Editorial core
               </p>
-              <h2 className="mt-3 text-3xl font-semibold text-white">
-                Start with our eight core games
+              <h2 className="mt-1.5 text-2xl font-black text-white sm:text-3xl">
+                Start with our nine core games
               </h2>
             </div>
-            <p className="max-w-xl text-sm leading-7 text-slate-400">
-              These pages have the deepest game-specific instructions, tested
-              strategies, mistake analysis, related guides, real gameplay images,
-              and verified play observations.
+            <p className="hidden max-w-xl text-sm leading-6 text-slate-400 md:block">
+              Click any card to launch straight into the game with strategy notes and guides below.
             </p>
           </div>
-        </section>
-
-        <section className="mt-8 grid gap-6 lg:grid-cols-2 xl:grid-cols-3">
-          {coreGames.map((game) => (
-            <GameCard key={game.slug} game={game} />
-          ))}
+          <div className="grid gap-5 sm:grid-cols-2 lg:gap-6 xl:grid-cols-3">
+            {coreGames.map((game) => (
+              <GameCard key={game.slug} game={game} />
+            ))}
+          </div>
         </section>
 
         <AdSlot

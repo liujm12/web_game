@@ -26,8 +26,9 @@ describe("public content field consistency", () => {
     const content = await getSiteContent();
     const rangedGames = getPublicGames(content).filter((game) => game.difficultyRange);
 
-    expect(rangedGames.map((game) => game.slug)).toEqual(["patrol-escape"]);
+    expect(rangedGames.map((game) => game.slug)).toEqual(["patrol-escape", "signal-relay"]);
     expect(rangedGames[0]?.difficultyRange).toBe("Easy–Master");
+    expect(rangedGames[1]?.difficultyRange).toBe("Easy–Expert");
   });
 
   it("keeps every guide linked to public games and supplies current verification fields", async () => {

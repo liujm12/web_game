@@ -78,12 +78,49 @@ export default async function Home() {
       <JsonLd data={buildSiteStructuredData()} />
       <SiteHeader brandName={content.site.brandName} />
       <main>
-        <section className="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:px-6 md:py-12 lg:grid-cols-[1.12fr_0.88fr] lg:px-10 lg:py-16">
+        <section className="mx-auto max-w-7xl px-4 pt-5 pb-3 sm:px-6 lg:px-10 lg:pt-7">
           <HomeHero
             site={content.site}
             featuredGame={featuredGames[0] ?? publicGames[0]}
           />
-          <div className="grid gap-6">
+        </section>
+
+        <section
+          id="featured-games"
+          className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-10 lg:py-6"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="mb-1.5 text-xs font-black uppercase tracking-[0.28em] text-cyan-100/70">
+                Play now · {publicGames.length} free browser games
+              </p>
+              <h2 className="text-2xl font-black tracking-tight text-white sm:text-3xl">
+                Choose a game and jump straight in
+              </h2>
+            </div>
+            <Link
+              href="/games"
+              className="rounded-full border border-cyan-200/20 bg-white/[0.045] px-4 py-2 text-sm font-bold text-cyan-100 transition hover:bg-cyan-300/10"
+            >
+              See all {publicGames.length} games →
+            </Link>
+          </div>
+          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+            {featuredGames.map((game) => (
+              <GameCard key={game.slug} game={game} />
+            ))}
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-10">
+          <PlayerDashboard
+            games={publicGames}
+            compact
+          />
+        </section>
+
+        <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-10">
+          <div className="grid gap-6 lg:grid-cols-2">
             <div className="relative overflow-hidden rounded-[28px] border border-orange-200/15 bg-[#0a0d18]/88 p-6 shadow-[0_24px_70px_rgba(2,6,23,0.42)]">
               <div className="absolute right-4 top-4 h-16 w-16 rounded-full border border-orange-200/20" />
               <h2 className="text-2xl font-black text-white">
@@ -146,38 +183,6 @@ export default async function Home() {
                 ))}
               </div>
             </div>
-          </div>
-        </section>
-
-        <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-10">
-          <PlayerDashboard
-            games={publicGames}
-            compact
-          />
-        </section>
-
-        <section
-          id="featured-games"
-          className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-10"
-        >
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <p className="mb-3 text-xs font-black uppercase tracking-[0.3em] text-cyan-100/70">
-                Editorial core
-              </p>
-              <h2 className="text-3xl font-black tracking-tight text-white sm:text-4xl">
-                Choose from our strongest games
-              </h2>
-            </div>
-            <p className="hidden max-w-lg text-sm leading-7 text-slate-400 md:block">
-              These cards should feel like quick decisions, not homework. Every
-              one opens straight into a playable game page.
-            </p>
-          </div>
-          <div className="mt-8 grid gap-6 lg:grid-cols-3">
-            {featuredGames.slice(0, 6).map((game) => (
-              <GameCard key={game.slug} game={game} />
-            ))}
           </div>
         </section>
 

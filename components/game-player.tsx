@@ -148,6 +148,13 @@ const PatrolEscapeGame = dynamic(
     ),
   { loading: GameLoadingFallback },
 );
+const SignalRelayGame = dynamic(
+  () =>
+    import("@/components/games/signal-relay-game").then(
+      (mod) => mod.SignalRelayGame,
+    ),
+  { loading: GameLoadingFallback },
+);
 
 const GAME_COMPONENTS: Record<string, ComponentType> = {
   "meteor-sprint": MeteorSprintGame,
@@ -169,6 +176,7 @@ const GAME_COMPONENTS: Record<string, ComponentType> = {
   "flappy-dash": FlappyDashGame,
   "checkers-lite": CheckersLiteGame,
   "patrol-escape": PatrolEscapeGame,
+  "signal-relay": SignalRelayGame,
 };
 
 type GamePlayerProps = {

@@ -20,6 +20,8 @@ const guideLinkLabels: Record<string, string> = {
   "merge-shot-2048-lane-and-combo-guide": "Chain lane combos in Merge Shot 2048",
   "color-sort-tube-planning-guide": "Plan buffer tubes in Color Sort",
   "word-hunt-and-hangman-pattern-guide": "Spot patterns in Word Hunt and Hangman",
+  "signal-relay-laser-mirror-basics": "Master Signal Relay mirror angles",
+  "signal-relay-splitters-and-dual-beams": "Route splitters and dual beams in Signal Relay",
 };
 
 export function getGuideLinkLabel(guide: GuideLinkTarget) {

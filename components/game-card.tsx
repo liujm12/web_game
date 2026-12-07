@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { getGameDifficultyDisplay } from "@/lib/game-display";
@@ -52,6 +53,11 @@ const gameCardCopy: Record<string, { cta: string; hook: string; badge: string }>
     cta: "Clear the exit",
     hook: "Shift the traffic, open a lane, and guide the patrol car out in fewer moves.",
     badge: "Traffic logic",
+  },
+  "signal-relay": {
+    cta: "Route lasers",
+    hook: "Flip mirrors and splitters to energize every optical relay in par clicks.",
+    badge: "Laser logic",
   },
   "snake": {
     cta: "Grow snake",
@@ -118,7 +124,7 @@ function getCardCopy(game: GameRecord) {
 }
 
 function getCardFrame(game: GameRecord) {
-  if (["2048", "number-rush", "memory-mosaic", "pattern-pulse", "four-in-a-row", "patrol-escape"].includes(game.slug)) {
+  if (["2048", "number-rush", "memory-mosaic", "pattern-pulse", "four-in-a-row", "patrol-escape", "signal-relay"].includes(game.slug)) {
     return {
       article: "rounded-[24px]",
       hero: "min-h-72",
@@ -529,6 +535,29 @@ function PatrolEscapePreview({ game }: { game: GameRecord }) {
   );
 }
 
+function SignalRelayPreview({ game }: { game: GameRecord }) {
+  return (
+    <PreviewShell game={game} className="relative p-3">
+      <div
+        data-signal-preview-board
+        className="relative h-full overflow-hidden rounded-[16px] border border-cyan-200/20 bg-[#07111e]"
+      >
+        <svg viewBox="0 0 160 100" className="h-full w-full" aria-hidden="true">
+          <line x1="20" y1="26" x2="88" y2="26" stroke="#22d3ee" strokeWidth="4" strokeLinecap="round" />
+          <line x1="88" y1="26" x2="88" y2="74" stroke="#22d3ee" strokeWidth="4" strokeLinecap="round" />
+          <line x1="88" y1="26" x2="140" y2="26" stroke="#22d3ee" strokeWidth="4" strokeLinecap="round" />
+          <line x1="88" y1="74" x2="140" y2="74" stroke="#fb923c" strokeWidth="3.5" strokeLinecap="round" />
+          <circle cx="20" cy="26" r="7" fill="#0e7490" stroke="#67e8f9" strokeWidth="2.5" />
+          <line x1="80" y1="18" x2="96" y2="34" stroke="#e0f2fe" strokeWidth="4" strokeLinecap="round" />
+          <rect x="84" y="22" width="8" height="8" transform="rotate(45 88 26)" fill="#bae6fd" />
+          <line x1="80" y1="66" x2="96" y2="82" stroke="#f8fafc" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="140" cy="26" r="7" fill="#22d3ee" stroke="#ffffff" strokeWidth="2" />
+          <circle cx="140" cy="74" r="7" fill="#fb923c" stroke="#ffffff" strokeWidth="2" />
+        </svg>
+      </div>
+    </PreviewShell>
+  );
+}
 function GamePreview({ game }: { game: GameRecord }) {
   if (game.slug === "block-drop") return <BlockDropPreview game={game} />;
   if (game.slug === "minesweeper") return <MinePreview game={game} />;
@@ -539,6 +568,7 @@ function GamePreview({ game }: { game: GameRecord }) {
   if (game.slug === "flappy-dash") return <FlappyPreview game={game} />;
   if (game.slug === "checkers-lite") return <CheckersPreview game={game} />;
   if (game.slug === "patrol-escape") return <PatrolEscapePreview game={game} />;
+  if (game.slug === "signal-relay") return <SignalRelayPreview game={game} />;
   if (game.slug === "target-blitz") return <TargetPreview game={game} />;
   if (game.slug === "memory-mosaic") return <MemoryPreview game={game} />;
   if (game.slug === "pattern-pulse") return <PatternPreview game={game} />;
@@ -554,42 +584,92 @@ function GamePreview({ game }: { game: GameRecord }) {
   return <LanePreview game={game} />;
 }
 
+const GAME_COVERS: Record<string, string> = {
+  "patrol-escape": "/images/covers/patrol-escape.webp",
+  "signal-relay": "/images/covers/signal-relay.webp",
+  "merge-shot-2048": "/images/covers/merge-shot-2048.webp",
+  "2048": "/images/covers/2048.webp",
+  snake: "/images/covers/snake.webp",
+  "number-rush": "/images/covers/number-rush.webp",
+  "target-blitz": "/images/covers/target-blitz.webp",
+  "memory-mosaic": "/images/covers/memory-mosaic.webp",
+  "pattern-pulse": "/images/covers/pattern-pulse.webp",
+  "meteor-sprint": "/images/covers/meteor-sprint.webp",
+  "breakout-blitz": "/images/covers/breakout-blitz.webp",
+  "comet-loop": "/images/covers/comet-loop.webp",
+  "block-drop": "/images/covers/block-drop.webp",
+  "flappy-dash": "/images/covers/flappy-dash.webp",
+  minesweeper: "/images/covers/minesweeper.webp",
+  "sudoku-sprint": "/images/covers/sudoku-sprint.webp",
+  "word-hunt": "/images/covers/word-hunt.webp",
+  hangman: "/images/covers/hangman.webp",
+  "color-sort": "/images/covers/color-sort.webp",
+  "four-in-a-row": "/images/covers/four-in-a-row.webp",
+  "checkers-lite": "/images/covers/checkers-lite.webp",
+};
 export function GameCard({ game }: GameCardProps) {
   const copy = getCardCopy(game);
   const frame = getCardFrame(game);
+  const coverSrc = GAME_COVERS[game.slug];
 
   return (
     <article
-      className={`group overflow-hidden border border-cyan-100/12 bg-[#080b16]/92 shadow-[0_30px_80px_rgba(2,6,23,0.48)] transition duration-300 hover:-translate-y-1 hover:border-cyan-200/28 ${frame.article}`}
+      className={`group relative cursor-pointer overflow-hidden border border-cyan-100/12 bg-[#080b16]/92 shadow-[0_30px_80px_rgba(2,6,23,0.48)] transition duration-300 hover:-translate-y-1 hover:border-cyan-200/28 ${frame.article}`}
     >
       <div
-        className={`relative overflow-hidden bg-gradient-to-br ${game.heroGradient} p-6 ${frame.hero}`}
+        data-keep-dark="true"
+        className={`relative overflow-hidden bg-gradient-to-br ${game.heroGradient} ${coverSrc ? "aspect-[16/10] min-h-[248px] p-5" : `p-6 ${frame.hero}`}`}
       >
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,6,23,0.1),rgba(2,6,23,0.36)_62%,rgba(2,6,23,0.68))]" />
-        <div className={`absolute ${frame.stripe}`} />
-        <div className="absolute -right-12 -top-12 h-36 w-36 rounded-full bg-white/15 blur-2xl transition group-hover:scale-125" />
-        <div className="relative z-10 flex h-full min-h-60 flex-col justify-between gap-5">
-          <div className="relative flex flex-wrap items-center justify-between gap-2 text-xs font-black uppercase tracking-[0.24em] text-white/82">
-            <span>{game.category}</span>
+        {coverSrc ? (
+          <div
+            data-game-preview={game.slug}
+            {...(game.slug === "patrol-escape" ? { "data-patrol-preview-board": "" } : {})}
+            aria-hidden="true"
+            className="absolute inset-0"
+          >
+            <Image
+              src={coverSrc}
+              alt=""
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              className="object-cover transition duration-500 ease-out group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,6,23,0.52)_0%,rgba(2,6,23,0.06)_34%,rgba(2,6,23,0.16)_60%,rgba(2,6,23,0.88)_100%)]" />
+          </div>
+        ) : (
+          <>
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,6,23,0.1),rgba(2,6,23,0.36)_62%,rgba(2,6,23,0.68))]" />
+            <div className={`absolute ${frame.stripe}`} />
+            <div className="absolute -right-12 -top-12 h-36 w-36 rounded-full bg-white/15 blur-2xl transition group-hover:scale-125" />
+          </>
+        )}
+        <div className="relative z-10 flex h-full min-h-[208px] flex-col justify-between gap-4">
+          <div className="relative flex flex-wrap items-center justify-between gap-2 text-xs font-black uppercase tracking-[0.22em] text-white/90 drop-shadow-sm">
+            <span className="rounded-full bg-slate-950/45 px-2.5 py-1 backdrop-blur-sm">
+              {game.category}
+            </span>
             <div className="flex flex-wrap items-center justify-end gap-2">
-              <span>{game.estimatedSession}</span>
-              <span className="rounded-full bg-slate-950/28 px-3 py-1 tracking-[0.16em] text-white ring-1 ring-white/12">
+              <span className="rounded-full bg-slate-950/50 px-3 py-1 tracking-[0.16em] text-white ring-1 ring-white/20 backdrop-blur-sm">
                 {copy.badge}
               </span>
             </div>
           </div>
-          <div className={`relative ${frame.previewWrap}`}>
-            <GamePreview game={game} />
-          </div>
+          {!coverSrc ? (
+            <div className={`relative ${frame.previewWrap}`}>
+              <GamePreview game={game} />
+            </div>
+          ) : null}
           <div className="relative">
-            <h3 className="text-3xl leading-none font-black tracking-tight text-white">{game.title}</h3>
-            <p className="mt-2 line-clamp-2 max-w-xs text-sm text-white/80">
+            <h3 className="text-3xl leading-none font-black tracking-tight text-white drop-shadow-[0_2px_10px_rgba(2,6,23,0.8)]">
+              {game.title}
+            </h3>
+            <p className="mt-1.5 line-clamp-2 max-w-xs text-sm text-white/88 drop-shadow-[0_1px_6px_rgba(2,6,23,0.85)]">
               {game.summary}
             </p>
           </div>
         </div>
       </div>
-      <div className="space-y-4 border-t border-cyan-100/10 p-6">
+      <div className="space-y-4 border-t border-cyan-100/10 p-5 sm:p-6">
         <div className="flex items-center justify-between gap-4 text-sm text-slate-400">
           <p>{game.playersLabel}</p>
           <p className="text-right font-semibold text-cyan-100/75">
@@ -612,7 +692,7 @@ export function GameCard({ game }: GameCardProps) {
           </p>
           <Link
             href={`/games/${game.slug}`}
-            className="rounded-full bg-cyan-300 px-4 py-2 text-sm font-black whitespace-nowrap text-cyan-950 shadow-[0_12px_28px_rgba(34,211,238,0.22)] transition hover:bg-orange-300 hover:text-orange-950 active:translate-y-0.5"
+            className="rounded-full bg-cyan-300 px-4 py-2 text-sm font-black whitespace-nowrap text-cyan-950 shadow-[0_12px_28px_rgba(34,211,238,0.22)] transition after:content-[''] after:absolute after:inset-0 after:z-20 group-hover:bg-orange-300 group-hover:text-orange-950"
           >
             {copy.cta}
           </Link>

@@ -15,6 +15,7 @@ export function PatrolEscapeBoardDiagram({ levelId }: { levelId: number }) {
         role="img"
         aria-label={`Initial layout for Patrol Escape level ${level.id}, ${level.title}`}
         data-patrol-level={level.id}
+        data-keep-dark="true"
         className="patrol-asphalt relative mt-4 aspect-square overflow-hidden rounded-[20px] border-4 border-slate-700/90 shadow-inner"
       >
         <div className="absolute inset-0 grid grid-cols-6 grid-rows-6" aria-hidden="true">

@@ -2,7 +2,7 @@
 
 import "@testing-library/jest-dom/vitest";
 
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { SiteHeader } from "@/components/site-header";
@@ -10,6 +10,10 @@ import { SiteHeader } from "@/components/site-header";
 describe("SiteHeader", () => {
   afterEach(() => {
     cleanup();
+    if (typeof window.localStorage?.removeItem === "function") {
+      window.localStorage.removeItem("turboarcade-theme-v1");
+    }
+    delete document.documentElement.dataset.theme;
   });
 
   it("includes an All Games navigation link", () => {
@@ -45,6 +49,20 @@ describe("SiteHeader", () => {
     expect(screen.getAllByRole("link", { name: "All Games" })[1]).toHaveAttribute(
       "href",
       "/games",
+    );
+  });
+
+  it("defaults to light theme and toggles cleanly to dark theme", () => {
+    render(<SiteHeader brandName="TurboArcade" />);
+
+    const toggle = screen.getByRole("button", { name: "Switch to dark theme" });
+    expect(toggle).toHaveAttribute("aria-pressed", "false");
+
+    fireEvent.click(toggle);
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(screen.getByRole("button", { name: "Switch to light theme" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
     );
   });
 });

@@ -8,6 +8,7 @@ import { getGameBySlug, getSiteContent } from "@/lib/site-content";
 describe("game content quality gates", () => {
   const coreGameSlugs = [
     "patrol-escape",
+    "signal-relay",
     "merge-shot-2048",
     "number-rush",
     "target-blitz",
@@ -19,6 +20,7 @@ describe("game content quality gates", () => {
 
   const priorityGameSlugs = [
     "patrol-escape",
+    "signal-relay",
     "merge-shot-2048",
     "number-rush",
     "target-blitz",
@@ -72,6 +74,7 @@ describe("game content quality gates", () => {
     "flappy-dash": ["gap", "flap"],
     "checkers-lite": ["mandatory captures", "multi-jumps"],
     "patrol-escape": ["120", "solver-verified"],
+    "signal-relay": ["60", "mirror", "splitter"],
   };
 
   it("keeps overlapping games in draft status", async () => {

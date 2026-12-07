@@ -201,16 +201,22 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
         })}
       />
       <SiteHeader brandName={content.site.brandName} />
-      <main className="mx-auto max-w-7xl px-6 py-12 lg:px-10">
+      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
         <CategoryHero category={category} gameCount={games.length} />
 
-        <section className="mt-8 rounded-[30px] border border-white/10 bg-slate-900/65 p-6">
+        <section className="mt-6 grid gap-5 sm:grid-cols-2 lg:gap-6 xl:grid-cols-3">
+          {games.map((game) => (
+            <GameCard key={game.slug} game={game} />
+          ))}
+        </section>
+
+        <section className="mt-10 rounded-[28px] border border-white/10 bg-slate-900/65 p-6">
           <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-orange-200/70">
                 How to use this shelf
               </p>
-              <h2 className="mt-3 text-3xl font-semibold text-white">
+              <h2 className="mt-2 text-2xl font-semibold text-white sm:text-3xl">
                 Pick the pace that matches your break
               </h2>
             </div>
@@ -219,12 +225,6 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               This page makes that choice clearer before the click.
             </p>
           </div>
-        </section>
-
-        <section className="mt-10 grid gap-6 lg:grid-cols-2 xl:grid-cols-3">
-          {games.map((game) => (
-            <GameCard key={game.slug} game={game} />
-          ))}
         </section>
 
         {handbook ? (

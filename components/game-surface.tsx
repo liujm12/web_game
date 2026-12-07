@@ -125,6 +125,7 @@ export function GameSurface({ game }: GameSurfaceProps) {
       ref={containerRef}
       data-game-surface-root="true"
       data-fullscreen={isFullscreen ? "true" : "false"}
+      data-keep-dark={isFullscreen ? "true" : undefined}
       className={
         fallbackFullscreen
           ? "fixed inset-0 z-50 flex flex-col justify-between gap-3 overflow-y-auto bg-slate-950 p-3 sm:p-6"
@@ -133,7 +134,10 @@ export function GameSurface({ game }: GameSurfaceProps) {
             : "space-y-3"
       }
     >
-      <div className={isFullscreen ? "mx-auto w-full max-w-5xl" : undefined}>
+      <div
+        data-keep-dark="true"
+        className={isFullscreen ? "mx-auto w-full max-w-5xl" : undefined}
+      >
         {isEmbed && game.gameUrl ? (
           <EmbedGameFrame title={game.title} gameUrl={game.gameUrl} />
         ) : (
