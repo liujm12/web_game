@@ -4,9 +4,15 @@ import { patrolEscapeLevels } from "@/data/patrol-escape-levels";
 import {
   applyVehicleMove,
   createPatrolEscapeState,
+  formatPatrolShareText,
+  getDailyPatrolLevelId,
+  getGroupedPatrolEscapeHint,
   getLegalDeltas,
+  getLegalRange,
+  getPatrolEscapeChapter,
   getPatrolEscapeHint,
   isPatrolEscapeSolved,
+  solveConcisePatrolEscape,
   solvePatrolEscape,
 } from "@/lib/patrol-escape";
 
@@ -100,20 +106,73 @@ describe("Patrol Escape engine", () => {
       const range = id <= 20
         ? [4, 7]
         : id <= 45
-          ? [6, 10]
+          ? [7, 11]
           : id <= 75
-            ? [8, 13]
+            ? [11, 15]
             : id <= 100
-              ? [10, 18]
+              ? [15, 19]
               : [20, 60];
       expect(length, `Level ${id}`).toBeGreaterThanOrEqual(range[0]);
       expect(length, `Level ${id}`).toBeLessThanOrEqual(range[1]);
     });
   }, 20_000);
 
-  it("packs every Master level with at least eight blocking vehicles", () => {
+  it("packs every Master level with at least eight blocking vehicles across four fleet topologies", () => {
+    const masterTopologies = new Set<string>();
     for (const level of patrolEscapeLevels.slice(100)) {
       expect(level.vehicles.length - 1, level.title).toBeGreaterThanOrEqual(8);
+      masterTopologies.add(
+        level.vehicles.map((vehicle) => `${vehicle.id}:${vehicle.length}:${vehicle.orientation}`).join("|"),
+      );
+    }
+    expect(masterTopologies.size).toBeGreaterThanOrEqual(4);
+  });
+
+  it("provides chapter metadata, legal drag ranges, deterministic daily dispatch, and share formatting", () => {
+    expect(getPatrolEscapeChapter(1).name).toBe("First Shift");
+    expect(getPatrolEscapeChapter(101).name).toBe("Master Lock");
+
+    const state = createPatrolEscapeState(patrolEscapeLevels[0]);
+    expect(getLegalRange(state, "police")).toEqual({ minDelta: 0, maxDelta: 0 });
+    expect(getLegalRange(state, "gate-van")).toEqual({ minDelta: -1, maxDelta: 3 });
+
+    // Grouped hint combines consecutive same-vehicle moves into one natural multi-cell slide
+    const afterGate = applyVehicleMove(state, "gate-van", -1);
+    expect(getGroupedPatrolEscapeHint(afterGate)).toEqual({ vehicleId: "police", delta: 4 });
+
+    const dailyA = getDailyPatrolLevelId("2026-12-07");
+    const dailyB = getDailyPatrolLevelId("2026-12-07");
+    expect(dailyA).toBe(dailyB);
+    expect(dailyA).toBeGreaterThanOrEqual(46);
+    expect(dailyA).toBeLessThanOrEqual(120);
+
+    const shareText = formatPatrolShareText({
+      level: patrolEscapeLevels[100],
+      moves: 27,
+      elapsedSeconds: 102,
+      stars: 3,
+    });
+    expect(shareText).toContain("Patrol Escape · Level 101 (Master)");
+    expect(shareText).toContain("★★★ Cleared in 27 moves (Par 27) · 1m 42s");
+    expect(shareText).toContain("https://playturboarcade.com/games/patrol-escape?level=101");
+  });
+
+  it("produces minimum-drag optimal-par hint sequences across all 120 levels", () => {
+    for (const level of patrolEscapeLevels) {
+      const start = createPatrolEscapeState(level);
+      const concise = solveConcisePatrolEscape(start);
+      expect(concise.length, level.title).toBeGreaterThan(0);
+
+      let cursor = start;
+      for (const move of concise) {
+        const next = applyVehicleMove(cursor, move.vehicleId, move.delta);
+        expect(next, `${level.title}: illegal move ${move.vehicleId} ${move.delta}`).not.toBe(cursor);
+        cursor = next;
+      }
+
+      expect(isPatrolEscapeSolved(cursor), level.title).toBe(true);
+      expect(cursor.moves, `${level.title}: must match optimal par`).toBe(level.par);
+      expect(concise.length, `${level.title}: drags cannot exceed grid steps`).toBeLessThanOrEqual(level.par);
     }
   });
 });
