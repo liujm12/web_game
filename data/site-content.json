@@ -1891,6 +1891,86 @@
         "label": "Traffic Puzzle Games"
       },
       "lastChecked": "November 11, 2026"
+    },
+    {
+      "slug": "orbit-chain",
+      "editorialTier": "A",
+      "title": "Orbit Chain",
+      "category": "arcade",
+      "summary": "Swipe matching glowing orbs in eight directions to evolve bigger energy cores and trigger Nova ×8 shockwaves.",
+      "description": "Orbit Chain is an original 6x6 energy-linking arcade game built around one-stroke chain evolution and move-refund risk management. Swipe or click across two or more adjacent matching orbs—horizontally, vertically, or diagonally—to evolve the final orb upward by powers of two. Short 2-to-3 links double the final orb (×2), 4-to-5 Surge links jump ×4 while refunding +1 move and raising your combo multiplier, and 6-plus Nova links catapult ×8, refund +2 moves, and detonate a shockwave that clears surrounding lower-tier orbs. Play endless Arcade Runs or compete on the deterministic Daily Orbit board.",
+      "instructions": [
+        "Press and drag (or click step-by-step) across at least two adjacent matching orbs in any of the eight directions.",
+        "Aim for 4–5 orb Surge chains to evolve ×4 and refund +1 move, or 6+ orb Nova chains to evolve ×8, refund +2 moves, and clear nearby clutter.",
+        "Keep your 20-move energy bar alive with combo chains to climb to higher orbs and post your best score in Arcade Run or Daily Orbit."
+      ],
+      "tags": [
+        "Chain Arcade",
+        "Number Merge",
+        "Daily Challenge"
+      ],
+      "featured": true,
+      "featuredPriority": 140,
+      "trendingScore": 97,
+      "difficulty": "Medium",
+      "playersLabel": "Single player",
+      "status": "live",
+      "estimatedSession": "2 minutes",
+      "componentKey": "orbit-chain",
+      "playMode": "internal",
+      "heroGradient": "from-indigo-500 via-cyan-500 to-amber-500",
+      "seoTitle": "Orbit Chain - Free One-Stroke Energy Link Arcade Game | TurboArcade",
+      "seoDescription": "Play Orbit Chain free in your browser. Swipe 8-way energy chains on a 6x6 orbital core, trigger Nova ×8 shockwaves, refund moves, and beat the Daily Orbit.",
+      "controls": [
+        "Desktop: click and drag across adjacent matching orbs to link and release to merge, click step-by-step and press Merge chain, or use Arrow keys with Space and Enter.",
+        "Mobile: swipe across adjacent matching orbs in any direction (including diagonals) and lift your finger to evolve the terminal orb."
+      ],
+      "bestFor": [
+        "Arcade players who love tactile 90-second score chases with big chain-reaction payoffs.",
+        "2048 and merge fans looking for diagonal one-stroke freedom and active move-refund risk management.",
+        "Daily challenge players comparing seeded scores on the shared Daily Orbit board."
+      ],
+      "playNotes": [
+        "Orbit Chain runs on a 6x6 orbital core with 8-direction adjacency, column gravity refills, and automatic deadlock detection that shuffles the grid if no valid pair remains.",
+        "Linking 4–5 orbs triggers Surge ×4 (+1 move refund and +1x combo up to 5x), while linking 6+ orbs triggers Nova ×8 (+2 moves refund and a shockwave clearing adjacent lower-tier orbs).",
+        "Daily Orbit uses a deterministic UTC date seed for both the starting 6x6 grid and every falling orb, saving your local best score and daily streak without requiring an account."
+      ],
+      "strategyTips": [
+        "Hold back on safe 2-orb pairs when one nearby clear will connect four or five matching orbs into a move-neutral Surge ×4 chain.",
+        "Use diagonals aggressively—8-way adjacency lets a chain zig-zag around high-value blocker orbs to reach 6+ Nova length.",
+        "End every long chain on the cell where you want the newly evolved orb to sit; dropping a fresh 16 or 32 right next to an existing twin sets up your next combo immediately.",
+        "Save 6+ Nova chains for crowded mid-board spots so the shockwave clears surrounding low-value 1s and 2s while refunding +2 moves."
+      ],
+      "commonMistakes": [
+        "Cashing out quick 2-orb links back-to-back, which drains the 20-move energy bar and resets your combo multiplier back to 1x.",
+        "Ending a chain on the top edge when the matching next-tier orb is sitting near the bottom of the 6x6 core.",
+        "Forgetting that dragging backward onto the previous orb undoes your last link cleanly mid-stroke without cancelling the whole path.",
+        "Ignoring the live preview bar above the grid—checking whether a chain hits 4+ or 6+ before releasing saves precious moves."
+      ],
+      "faq": [
+        {
+          "question": "How do move refunds work in Orbit Chain?",
+          "answer": "Every completed link spends 1 move from your energy bar (starting at 20, capped at 25). Linking 4–5 orbs refunds +1 move for a net cost of zero, and linking 6+ orbs refunds +2 moves for a net gain of +1 move."
+        },
+        {
+          "question": "What does a 6+ Nova Shockwave clear?",
+          "answer": "When you link six or more matching orbs, the final orb jumps by ×8 and detonates a shockwave that clears adjacent lower-tier orbs (up to half the evolved orb's value), opening space and adding bonus points."
+        },
+        {
+          "question": "How is Daily Orbit different from Arcade Run?",
+          "answer": "Arcade Run generates a fresh randomized core every time you click New run, while Daily Orbit uses one shared UTC date seed so every player starts with the exact same 6x6 board and drop sequence."
+        }
+      ],
+      "testedOn": [
+        "Desktop mouse drag and click controls",
+        "Mobile touch swipe controls",
+        "Tablet-size viewport"
+      ],
+      "relatedHub": {
+        "href": "/categories/arcade",
+        "label": "Arcade Games"
+      },
+      "lastChecked": "November 11, 2026"
     }
   ]
 }

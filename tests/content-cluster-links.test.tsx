@@ -33,6 +33,8 @@ const guideLabels: Record<string, string> = {
   "signal-relay-splitters-and-dual-beams": "Route splitters and dual beams in Signal Relay",
   "rail-switch-junction-planning-guide": "Plan clean switch junctions in Rail Switch",
   "rail-switch-multi-train-crossings-guide": "Route multi-train diamond crossings in Rail Switch",
+  "orbit-chain-long-link-strategy": "Build 6-node Nova chains in Orbit Chain",
+  "orbit-chain-daily-score-mastery": "Master move economy and Daily Orbit scores",
 };
 
 const bannedLabels = /^(click here|read more|learn more|read the guide)$/i;

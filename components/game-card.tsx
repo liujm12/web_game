@@ -54,6 +54,11 @@ const gameCardCopy: Record<string, { cta: string; hook: string; badge: string }>
     hook: "Shift the traffic, open a lane, and guide the patrol car out in fewer moves.",
     badge: "Traffic logic",
   },
+  "orbit-chain": {
+    cta: "Link orbs",
+    hook: "Swipe matching 8-way chains, trigger Nova ×8 shockwaves, and chain moves past 2048.",
+    badge: "Chain arcade",
+  },
   "rail-switch": {
     cta: "Dispatch trains",
     hook: "Flip track switches, preview routes, and guide every train into its matching station.",
@@ -138,7 +143,7 @@ function getCardFrame(game: GameRecord) {
     };
   }
 
-  if (["breakout-blitz", "snake", "comet-loop", "signal-sweep"].includes(game.slug)) {
+  if (["breakout-blitz", "snake", "comet-loop", "signal-sweep", "orbit-chain"].includes(game.slug)) {
     return {
       article: "rounded-[18px]",
       hero: "min-h-72",
@@ -593,6 +598,7 @@ const GAME_COVERS: Record<string, string> = {
   "patrol-escape": "/images/covers/patrol-escape.webp",
   "signal-relay": "/images/covers/signal-relay.webp",
   "rail-switch": "/images/covers/rail-switch.webp",
+  "orbit-chain": "/images/covers/orbit-chain.webp",
   "merge-shot-2048": "/images/covers/merge-shot-2048.webp",
   "2048": "/images/covers/2048.webp",
   snake: "/images/covers/snake.webp",

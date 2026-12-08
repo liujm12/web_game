@@ -16,7 +16,7 @@ describe("All games page", () => {
       screen.getByRole("heading", { name: "A curated catalog of playable browser games" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Start with our ten core games" }),
+      screen.getByRole("heading", { name: "Start with our eleven core games" }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: "More Arcade games" }),
@@ -27,6 +27,7 @@ describe("All games page", () => {
     expect(screen.getByText("Patrol Escape")).toBeInTheDocument();
     expect(screen.getByText("Signal Relay")).toBeInTheDocument();
     expect(screen.getByText("Rail Switch")).toBeInTheDocument();
+    expect(screen.getByText("Orbit Chain")).toBeInTheDocument();
     expect(screen.getByText("Meteor Sprint")).toBeInTheDocument();
     expect(screen.getByText("Number Rush")).toBeInTheDocument();
     expect(screen.getByText("Pattern Pulse")).toBeInTheDocument();

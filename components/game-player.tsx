@@ -162,6 +162,13 @@ const RailSwitchGame = dynamic(
     ),
   { loading: GameLoadingFallback },
 );
+const OrbitChainGame = dynamic(
+  () =>
+    import("@/components/games/orbit-chain-game").then(
+      (mod) => mod.OrbitChainGame,
+    ),
+  { loading: GameLoadingFallback },
+);
 
 const GAME_COMPONENTS: Record<string, ComponentType> = {
   "meteor-sprint": MeteorSprintGame,
@@ -185,6 +192,7 @@ const GAME_COMPONENTS: Record<string, ComponentType> = {
   "patrol-escape": PatrolEscapeGame,
   "signal-relay": SignalRelayGame,
   "rail-switch": RailSwitchGame,
+  "orbit-chain": OrbitChainGame,
 };
 
 type GamePlayerProps = {

@@ -74,6 +74,10 @@ const guideVerificationNotes = {
     "Checked the current 40-level Rail Switch build across 6x6 and 7x7 switchyards, verifying interactive turnout flips, live color-coded route previews, minimum-flip solver par targets, Undo/Restart/Reset trains recovery, and keyboard dispatch controls.",
   "rail-switch-multi-train-crossings-guide":
     "Checked Rail Switch Chapters 2 through 4 (Levels 11-40) and the Daily Yard mode, verifying simultaneous multi-train simulation, diamond crossing straight-through rules, staggered T+N depot delays, collision detection, and 2x speed playback.",
+  "orbit-chain-long-link-strategy":
+    "Checked the current 6x6 Orbit Chain build, verifying 8-direction swipe and click-to-chain controls, 2-3 (x2), 4-5 Surge (x4, +1 move), and 6+ Nova (x8, +2 moves, shockwave) evolution tiers, backtrack undoing, and terminal-cell placement.",
+  "orbit-chain-daily-score-mastery":
+    "Checked Orbit Chain's 20-move energy bar (25-move cap), combo multiplier scaling (1x to 5x), adaptive spawn pools at 32/128/512 peak orbs, automatic deadlock shuffle protection, Hint solver, and deterministic UTC Daily Orbit runs.",
 } as const;
 
 function verifiedGuide(
@@ -1382,6 +1386,134 @@ export const guides: GameGuide[] = [
           "Scan all depots, T+N delay badges, and diamond crossings before making your first switch flip on the Daily Yard.",
           "Aim for a zero-crash single-dispatch clear to protect your par rating and three-star badge.",
           "Share your Daily Yard result card with Copy result to challenge friends to match your flip count.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "orbit-chain-long-link-strategy",
+    title: "Orbit Chain Long-Link Strategy: Building 6-Node Nova Jumps",
+    eyebrow: "Arcade chain guide",
+    summary: "Learn how to weave 8-direction diagonals, control terminal orb placement, and consistently trigger 6-node Nova ×8 shockwaves on the 6x6 Orbit Chain core.",
+    readTime: "6 min read",
+    ...verifiedGuide("orbit-chain-long-link-strategy", "November 28, 2026"),
+    relatedGameSlugs: ["orbit-chain"],
+    relatedGuideSlugs: ["orbit-chain-daily-score-mastery"],
+    relatedHub: {
+      href: "/categories/arcade",
+      label: "Arcade Games",
+    },
+    sections: [
+      {
+        heading: "1. Understand the three evolution jumps: ×2, ×4 Surge, and ×8 Nova",
+        paragraphs: [
+          "Every link in Orbit Chain converts your selected matching orbs into a single upgraded orb at the exact cell where your stroke finishes. While a quick 2- or 3-orb link only doubles that number (×2), crossing the four-orb threshold leaps straight to ×4 Surge while refunding +1 move, and reaching six or more orbs triggers a ×8 Nova leap with +2 moves refunded.",
+          "That exponential jump changes how you read the 6x6 board. Linking six 4s creates a 32 immediately in one move and gains net +1 move on your energy bar, whereas breaking those same orbs into three separate pairs would cost three moves and never reach 32.",
+        ],
+        tips: [
+          "Count matching neighbors before swiping—if you see three matching orbs, check whether clearing one divider orb first turns it into a 5- or 6-node chain.",
+          "Watch the live preview banner above the grid before releasing your pointer to verify whether your stroke hits Surge ×4 or Nova ×8.",
+          "Remember that dragging back over the previous orb cleanly undoes the last step mid-stroke.",
+        ],
+      },
+      {
+        heading: "2. Use 8-direction diagonals to bridge separated clusters",
+        paragraphs: [
+          "Unlike strict orthogonal match games, Orbit Chain connects every cell to all eight surrounding neighbors—including all four diagonals. Diagonals are the single biggest tool for turning scattered pairs into 6+ Nova chains.",
+          "Whenever two small pockets of matching orbs sit separated by a high-value blocker like a 32 or 64, trace diagonally around the corner of that blocker. The circular inner-orb hitboxes are tuned specifically so diagonal swipes glide cleanly between corners without snagging orthogonal tiles.",
+        ],
+        tips: [
+          "Trace zig-zag diagonal paths around large mid-board orbs to keep your chain alive.",
+          "If a swipe feels tight on a desktop trackpad, click orbs step-by-step and press Merge chain (or click the terminal orb once more) to confirm.",
+          "Use Hint when the board looks sparse—the built-in search highlights the longest available Surge or Nova path.",
+        ],
+      },
+      {
+        heading: "3. Aim the terminal orb next to its future twin",
+        paragraphs: [
+          "Every chain has two possible directions—you can start at either end and finish at the other. Because the evolved orb spawns on your final cell (before column gravity settles), choosing which end you finish on is just as important as chain length.",
+          "Before completing a 4-orb chain of 2s (which evolves into an 8), look for existing 8s nearby. Finish your stroke adjacent to an existing 8, or one row above it if column gravity will drop your new 8 right beside it.",
+        ],
+        tips: [
+          "Reversing the start and end of the exact same chain costs zero extra moves and often sets up an immediate follow-up merge.",
+          "Account for gravity: clearing orbs underneath your terminal cell will pull the newly evolved orb downward into that column.",
+          "Check the small →N evolution badge displayed on the final orb before releasing.",
+        ],
+      },
+      {
+        heading: "4. Detonate Nova shockwaves near low-value clutter",
+        paragraphs: [
+          "A 6+ Nova chain does more than jump by ×8 and add +2 moves—it unleashes a shockwave around the terminal orb that clears adjacent lower-tier orbs (up to half the evolved orb's value) for bonus points.",
+          "Steering a 6-node chain to finish in the middle of trapped 1s and 2s clears dead weight off the core, lets matching upper orbs fall together, and keeps the 6x6 board clean for 128, 256, and 512 chases.",
+        ],
+        tips: [
+          "Aim Nova finishes toward the center 4x4 region where the shockwave touches up to eight surrounding cells.",
+          "Never worry about a Nova blast erasing a bigger landmark orb—shockwaves protect higher-value orbs above half the evolved tier.",
+          "Chain a Nova finish straight into a 4+ Surge on the fresh drop to push your combo multiplier up toward 5x.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "orbit-chain-daily-score-mastery",
+    title: "Orbit Chain Move Economy and Daily Orbit Score Mastery",
+    eyebrow: "High-score arcade guide",
+    summary: "Sustain your 20-move energy bar, lock in 5x combo streaks, adapt to high-tier spawn pools, and maximize seeded Daily Orbit runs.",
+    readTime: "6 min read",
+    ...verifiedGuide("orbit-chain-daily-score-mastery", "November 28, 2026"),
+    relatedGameSlugs: ["orbit-chain"],
+    relatedGuideSlugs: ["orbit-chain-long-link-strategy"],
+    relatedHub: {
+      href: "/categories/arcade",
+      label: "Arcade Games",
+    },
+    sections: [
+      {
+        heading: "1. Treat moves as fuel and stay move-neutral with 4+ chains",
+        paragraphs: [
+          "Every Orbit Chain session begins with 20 moves and a hard ceiling of 25 moves. A standard 2- or 3-orb link costs 1 full move, which means playing purely short links guarantees your run ends after twenty turns with modest points.",
+          "By contrast, every 4- or 5-orb Surge link refunds +1 move (net zero cost), and every 6+ Nova link refunds +2 moves (net +1 move). Think of short links purely as setup tools to clear a single blocking orb—your real goal is living off Surge and Nova refunds so a 20-move run stretches into 45 or 60 high-scoring chains.",
+        ],
+        tips: [
+          "Watch the color of the Moves counter—once it drops below 7 moves, prioritize move-refunding 4+ chains over chasing speculative high-tier setups.",
+          "Do not sit at 25/25 moves and waste a +2 Nova refund; spend one setup link to groom a bigger cluster whenever your energy bar is capped.",
+          "Track your chains-linked count at the end of each run as a measure of move efficiency.",
+        ],
+      },
+      {
+        heading: "2. Protect your 5x combo multiplier during high-value merges",
+        paragraphs: [
+          "Every consecutive chain of 4 or more orbs raises your active combo multiplier by +1x up to a maximum of 5x. Any 2- or 3-orb link immediately resets that multiplier back to 1x.",
+          "Because score scales directly with base orb value × chain length × evolution tier × combo multiplier, firing a 4-orb chain of 32s or 64s at 5x combo can score more in a single turn than ten opening moves combined. Build your 5x streak on abundant low-tier 1s, 2s, and 4s first, then cash in your big high-tier clusters while the multiplier is maxed.",
+        ],
+        tips: [
+          "Use plentiful 1s and 2s to climb from 1x to 4x or 5x before linking your highest-value cluster.",
+          "Avoid breaking a 4x or 5x combo on a low-value 2-orb link unless no 4+ chain exists anywhere on the core.",
+          "Remember that Hint always prefers 6+ Nova and 4+ Surge paths, making it a quick combo-saver when the board gets dense.",
+        ],
+      },
+      {
+        heading: "3. Adapt when the spawn pool upgrades at 32, 128, and 512",
+        paragraphs: [
+          "Orbit Chain automatically upgrades incoming orb weights as your Peak Orb climbs. Early drops consist of 1s, 2s, and 4s; crossing Peak 32 introduces 8s; Peak 128 reduces 1s heavily; and crossing Peak 512 retires 1s completely while spawning 2s, 4s, 8s, and 16s.",
+          "This adaptive curve rewards pushing your first 32 and 128 early. Once 1s stop spawning at 512, leftover stray 1s at the bottom of the grid can no longer be paired with fresh drops, so clear or Nova-blast lingering 1s before crossing that milestone.",
+        ],
+        tips: [
+          "Sweep remaining 1s off the bottom rows once your Peak Orb reaches 256 so they do not clog the late-game board.",
+          "If a dense late-game board ever runs out of adjacent matches, Orbit Chain automatically shuffles the core without costing a move.",
+          "Use the higher spawn tiers after Peak 128 to build massive 8-orb and 16-orb chains rapidly.",
+        ],
+      },
+      {
+        heading: "4. Optimize seeded openings on the Daily Orbit",
+        paragraphs: [
+          "Switching to Daily Orbit locks the 6x6 core and every subsequent falling orb to the current UTC date seed. Every player worldwide sees the exact same opening geometry and drop sequence, turning high-score optimization into a repeatable arcade craft.",
+          "You can replay the Daily Orbit as many times as you like to test different opening routes—whether clearing the left column first unlocks an early 6-node Nova or whether banking a 5x combo through the mid-game yields a higher personal best—then share your best run with Copy result.",
+        ],
+        tips: [
+          "Finish at least one Daily Orbit run each UTC day to keep your local Daily Streak alive.",
+          "On a replay, pay attention to which early 4+ chain preserves the cleanest cluster of 4s and 8s in the center rows.",
+          "Use Copy result at the end of a strong Daily Orbit to share your exact score, peak orb, and longest chain.",
         ],
       },
     ],

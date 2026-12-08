@@ -10,6 +10,7 @@ describe("game content quality gates", () => {
     "patrol-escape",
     "signal-relay",
     "rail-switch",
+    "orbit-chain",
     "merge-shot-2048",
     "number-rush",
     "target-blitz",
@@ -23,6 +24,7 @@ describe("game content quality gates", () => {
     "patrol-escape",
     "signal-relay",
     "rail-switch",
+    "orbit-chain",
     "merge-shot-2048",
     "number-rush",
     "target-blitz",
@@ -78,6 +80,7 @@ describe("game content quality gates", () => {
     "patrol-escape": ["120", "solver-verified"],
     "signal-relay": ["60", "mirror", "splitter"],
     "rail-switch": ["40", "switch", "station"],
+    "orbit-chain": ["6x6", "chain", "nova"],
   };
 
   it("keeps overlapping games in draft status", async () => {
