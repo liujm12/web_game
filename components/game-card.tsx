@@ -54,6 +54,11 @@ const gameCardCopy: Record<string, { cta: string; hook: string; badge: string }>
     hook: "Shift the traffic, open a lane, and guide the patrol car out in fewer moves.",
     badge: "Traffic logic",
   },
+  "rail-switch": {
+    cta: "Dispatch trains",
+    hook: "Flip track switches, preview routes, and guide every train into its matching station.",
+    badge: "Rail logic",
+  },
   "signal-relay": {
     cta: "Route lasers",
     hook: "Flip mirrors and splitters to energize every optical relay in par clicks.",
@@ -124,7 +129,7 @@ function getCardCopy(game: GameRecord) {
 }
 
 function getCardFrame(game: GameRecord) {
-  if (["2048", "number-rush", "memory-mosaic", "pattern-pulse", "four-in-a-row", "patrol-escape", "signal-relay"].includes(game.slug)) {
+  if (["2048", "number-rush", "memory-mosaic", "pattern-pulse", "four-in-a-row", "patrol-escape", "signal-relay", "rail-switch"].includes(game.slug)) {
     return {
       article: "rounded-[24px]",
       hero: "min-h-72",
@@ -587,6 +592,7 @@ function GamePreview({ game }: { game: GameRecord }) {
 const GAME_COVERS: Record<string, string> = {
   "patrol-escape": "/images/covers/patrol-escape.webp",
   "signal-relay": "/images/covers/signal-relay.webp",
+  "rail-switch": "/images/covers/rail-switch.webp",
   "merge-shot-2048": "/images/covers/merge-shot-2048.webp",
   "2048": "/images/covers/2048.webp",
   snake: "/images/covers/snake.webp",

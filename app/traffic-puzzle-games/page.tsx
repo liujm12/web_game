@@ -32,7 +32,7 @@ export default async function TrafficPuzzleGamesPage() {
   const guide = getGuideBySlug("how-to-play-patrol-escape");
   const strategyGuide = getGuideBySlug("patrol-escape-beginner-strategy");
   const expertGuide = getGuideBySlug("expert-traffic-puzzle-guide");
-  const related = publicGames.filter((game) => ["merge-shot-2048", "2048", "color-sort"].includes(game.slug));
+  const related = publicGames.filter((game) => ["rail-switch", "merge-shot-2048", "2048"].includes(game.slug));
 
   return <div className="min-h-screen text-white">
     <JsonLd data={buildTopicHubStructuredData({ title, description, path: "/traffic-puzzle-games", sections: topics, relatedPaths: ["/games/patrol-escape", ...(guide ? [`/guides/${guide.slug}`] : []), ...(strategyGuide ? [`/guides/${strategyGuide.slug}`] : []), ...(expertGuide ? [`/guides/${expertGuide.slug}`] : [])] })} />

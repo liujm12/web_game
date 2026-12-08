@@ -70,6 +70,10 @@ const guideVerificationNotes = {
     "Checked the current 60-level Signal Relay build across 6x6 and 7x7 boards, verifying binary mirror reflections (/ and \\), wall absorption, minimum-click solver par ratings, Undo/Restart/Hint controls, and keyboard arrow-plus-Space rotation.",
   "signal-relay-splitters-and-dual-beams":
     "Checked Signal Relay Chapters 2 through 4 (Levels 16-60) and the Daily Circuit mode, verifying diamond prism splitter dual-ray branching, bolted fixed mirrors, cyan and amber emitters, color-selective filters, and loop-safe beam tracing.",
+  "rail-switch-junction-planning-guide":
+    "Checked the current 40-level Rail Switch build across 6x6 and 7x7 switchyards, verifying interactive turnout flips, live color-coded route previews, minimum-flip solver par targets, Undo/Restart/Reset trains recovery, and keyboard dispatch controls.",
+  "rail-switch-multi-train-crossings-guide":
+    "Checked Rail Switch Chapters 2 through 4 (Levels 11-40) and the Daily Yard mode, verifying simultaneous multi-train simulation, diamond crossing straight-through rules, staggered T+N depot delays, collision detection, and 2x speed playback.",
 } as const;
 
 function verifiedGuide(
@@ -1250,6 +1254,134 @@ export const guides: GameGuide[] = [
           "Read fixed mirrors and filters before making your first click on the Daily Circuit.",
           "Use Copy result after a three-star clear to challenge friends to match your click count on the exact same level.",
           "If a dual-spectrum board gets tangled mid-solve, hit Restart rather than stacking undoable extra clicks.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "rail-switch-junction-planning-guide",
+    title: "Rail Switch Junction Planning Guide",
+    eyebrow: "Railway logic guide",
+    summary: "Learn how to read switchyard turnouts, use live route previews to spot dead-end spurs, and clear Chapter 1 boards at three-star par flips.",
+    readTime: "6 min read",
+    ...verifiedGuide("rail-switch-junction-planning-guide", "November 28, 2026"),
+    relatedGameSlugs: ["rail-switch"],
+    relatedGuideSlugs: ["rail-switch-multi-train-crossings-guide"],
+    relatedHub: {
+      href: "/categories/brain",
+      label: "Brain Games",
+    },
+    sections: [
+      {
+        heading: "1. Read the glowing trunk and active branch on every switch",
+        paragraphs: [
+          "Every interactive junction in Rail Switch is marked with a blue frame, a central metallic pivot hub, and a directional arrow chevron showing which branch is currently live. The inactive spur appears dimmed beneath the active steel rails, so you can tell at a glance where a locomotive will turn before pressing Dispatch.",
+          "When a train enters a switch from its trunk side, it follows the lit active branch. When a train approaches from either branch side in the opposite direction, the junction acts as a spring-frog trailing merge and guides the locomotive cleanly out through the trunk without derailing.",
+        ],
+        tips: [
+          "Look at the bright cyan chevron inside each blue-framed switch tile to confirm the active turnout direction.",
+          "Check which edge is the trunk versus the two selectable branches before tapping.",
+          "On desktop, use Arrow keys to step across cells, Space or Enter to flip a switch, and D to Dispatch or Reset trains.",
+        ],
+      },
+      {
+        heading: "2. Use live route previews to eliminate dead-end spurs",
+        paragraphs: [
+          "While the yard is in planning mode, Rail Switch draws a dashed color-coded preview line out of every depot along your currently set switches. If a route runs into an unconnected rail edge, hits the back of a platform, or enters the wrong colored station, a red dot highlights the exact failure point.",
+          "Treat those red end dots as a built-in diagnostic checklist. Instead of launching trains immediately and guessing where a track broke, scan straight to the red dot, check the switch directly upstream of it, and toggle that junction until the dashed path connects cleanly into the matching station.",
+        ],
+        tips: [
+          "Keep Preview ON while learning a switchyard; switch Preview OFF only when you want a pure mental reading challenge.",
+          "Check the Aligned counter in the top HUD—when it shows 1/1 (or 3/3 on larger yards), every static path reaches its matching station.",
+          "Remember that stations only accept trains entering through their open track side.",
+        ],
+      },
+      {
+        heading: "3. Protect your par flip count using Undo and Reset trains",
+        paragraphs: [
+          "Rail Switch checks every board against an exact minimum-flip solver. Matching par flips earns three gold stars, finishing within two extra flips awards two stars, and any safe docking clears the yard and saves your best flip count locally.",
+          "Because toggling a switch twice adds two flips to your counter, use Undo whenever you want to reverse a test flip during planning. If a locomotive crashes during dispatch, press Reset trains (or tap any switch directly) to send all engines back to their depots while keeping your already-aligned junctions intact.",
+        ],
+        tips: [
+          "Use Undo instead of double-clicking a switch when testing an alternate spur.",
+          "Use Reset trains after a crash to adjust just the one junction that caused the derailment.",
+          "Click Hint if a switchyard looks knotted—the built-in solver marks an exact switch from the minimum-flip solution.",
+        ],
+      },
+      {
+        heading: "4. Build backward-tracing speed before multi-train chapters",
+        paragraphs: [
+          "Chapter 1 (Levels 1 through 10) uses 6x6 yards with a single cyan locomotive so you can master junction geometry without worrying about collisions. Even on single-train boards, practice tracing backward from the station entrance to the depot rather than only reading forward from the depot.",
+          "Backward tracing immediately reveals which branch is forced near the station, turning a three-switch Chapter 1 yard into one obvious sequence and preparing you for simultaneous multi-train routing in Chapters 2 through 4.",
+        ],
+        tips: [
+          "Clear all ten Branch Lines levels at three stars before moving into Twin Express.",
+          "Notice how dead-end spurs are often placed right beside straight mainlines to tempt hasty flips.",
+          "Check your progress in the Yard Map to revisit any two-star board and shave off spare flips.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "rail-switch-multi-train-crossings-guide",
+    title: "Rail Switch Multi-Train Crossings Guide",
+    eyebrow: "Advanced dispatch strategy",
+    summary: "Master simultaneous two-to-four train yards, diamond crossings, staggered T+N departures, and the Daily Yard challenge in Rail Switch.",
+    readTime: "7 min read",
+    ...verifiedGuide("rail-switch-multi-train-crossings-guide", "November 28, 2026"),
+    relatedGameSlugs: ["rail-switch"],
+    relatedGuideSlugs: ["rail-switch-junction-planning-guide"],
+    relatedHub: {
+      href: "/categories/brain",
+      label: "Brain Games",
+    },
+    sections: [
+      {
+        heading: "1. Lock in the most constrained train first on Twin Express yards",
+        paragraphs: [
+          "Chapter 2 (Levels 11 through 20) puts cyan and amber locomotives on the same 6x6 switchyard at once. Both trains depart when you press Dispatch, and neither can safely enter the other's station or occupy the same tile on the same tick.",
+          "Before flipping any junction, identify which locomotive has fewer legal paths to its station. Solve that constrained line first, verify its dashed preview connects cleanly to its matching platform, and then route the second train around the remaining switches.",
+        ],
+        tips: [
+          "Check whether two lines share any switches—a switch entered from its branch side can merge cleanly without blocking another branch.",
+          "Verify that both colors show aligned previews (2/2 in the HUD) before your first Dispatch.",
+          "Use 2x Speed once your layout is verified to cycle cleanly through multi-train runs.",
+        ],
+      },
+      {
+        heading: "2. Read diamond crossings and watch crossing timing",
+        paragraphs: [
+          "Chapter 3 (Levels 21 through 30) expands the board to 7x7 and introduces metallic diamond crossings bolted with four golden pins. Trains entering a diamond crossing always continue straight across along their current axis—horizontal trains stay horizontal and vertical trains stay vertical.",
+          "Because diamond crossings do not turn trains, they act as reliable structural anchors when reading dense 7x7 yards. Just keep collision timing in mind: two locomotives can safely cross the same diamond on different ticks, but if they arrive at the crossing simultaneously, dispatch halts with a collision.",
+        ],
+        tips: [
+          "Count cells from each depot to a shared diamond crossing whenever two trains approach it from perpendicular directions.",
+          "If two trains meet at the exact same tick, look for an alternate slightly longer loop or check whether one depot has a delay badge.",
+          "Remember that you can also flip switches live while trains are already moving if a complex rescue requires dynamic timing.",
+        ],
+      },
+      {
+        heading: "3. Factor in T+N staggered departures on Hard and Expert boards",
+        paragraphs: [
+          "Several late-game switchyards in Chapters 3 and 4 print a T+1 or T+2 badge inside specific depots. A delayed locomotive waits that many ticks inside its shed after you press Dispatch before rolling onto the mainline.",
+          "Staggered departures exist to open safe windows across shared tracks and diamond crossings. When planning a three- or four-train Grand Central board, trace the T+0 express lines first, then confirm that the delayed train clears the crossing safely behind them.",
+        ],
+        tips: [
+          "Spot T+1 and T+2 badges during your initial yard scan so you know which trains launch first.",
+          "Use Reset trains after any mid-yard collision so you can refine a single branch without re-flipping the entire 7x7 board.",
+          "When four colors (cyan, amber, emerald, and rose) share a Grand Central grid, solve perimeter stations before inner junctions.",
+        ],
+      },
+      {
+        heading: "4. Test your consistency on the Daily Yard",
+        paragraphs: [
+          "Once you are comfortable with twin express lines, diamond crossings, and staggered departures, tap the Daily Yard button at the bottom of the board. Each UTC day selects one deterministic switchyard from Chapters 2 through 4 so every player faces the same dispatch puzzle.",
+          "Completing the Daily Yard increments your local streak counter and unlocks a Copy result summary card with your flip count, par target, stars, and a direct link to the exact level.",
+        ],
+        tips: [
+          "Scan all depots, T+N delay badges, and diamond crossings before making your first switch flip on the Daily Yard.",
+          "Aim for a zero-crash single-dispatch clear to protect your par rating and three-star badge.",
+          "Share your Daily Yard result card with Copy result to challenge friends to match your flip count.",
         ],
       },
     ],

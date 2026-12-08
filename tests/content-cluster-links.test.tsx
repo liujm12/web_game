@@ -31,6 +31,8 @@ const guideLabels: Record<string, string> = {
   "word-hunt-and-hangman-pattern-guide": "Spot patterns in Word Hunt and Hangman",
   "signal-relay-laser-mirror-basics": "Master Signal Relay mirror angles",
   "signal-relay-splitters-and-dual-beams": "Route splitters and dual beams in Signal Relay",
+  "rail-switch-junction-planning-guide": "Plan clean switch junctions in Rail Switch",
+  "rail-switch-multi-train-crossings-guide": "Route multi-train diamond crossings in Rail Switch",
 };
 
 const bannedLabels = /^(click here|read more|learn more|read the guide)$/i;

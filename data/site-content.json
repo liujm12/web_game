@@ -1810,6 +1810,87 @@
         "label": "Brain Games"
       },
       "lastChecked": "November 11, 2026"
+    },
+    {
+      "slug": "rail-switch",
+      "editorialTier": "A",
+      "title": "Rail Switch",
+      "category": "brain",
+      "summary": "Flip railway switches, preview routes, and dispatch every colored train cleanly into its matching station.",
+      "description": "Rail Switch is an original train-dispatch and railway switchyard puzzle with 40 solver-verified levels across four chapters plus a Daily Yard challenge. Tap blue-framed junction switches to toggle tracks between active and inactive spurs, watch the live color-coded route preview update in real time, and press Dispatch to send every locomotive from its depot into its matching colored station. Chapter 1 introduces single-train branch lines on 6x6 yards, Chapter 2 pairs two simultaneous express trains, Chapter 3 scales up to 7x7 diamond crossings with three lines and staggered departures, and Chapter 4 culminates in dense four-train Grand Central yards.",
+      "instructions": [
+        "Click or tap any blue-framed switch junction to toggle its active branch track.",
+        "Follow the dashed route preview from each depot to make sure every locomotive leads cleanly to its matching colored station.",
+        "Press Dispatch to launch all trains simultaneously, and match the solver-verified par switch flips to earn three stars across all 40 switchyards."
+      ],
+      "tags": [
+        "Train Puzzle",
+        "Switch Logic",
+        "Daily Challenge"
+      ],
+      "featured": true,
+      "featuredPriority": 141,
+      "trendingScore": 95,
+      "difficulty": "Medium",
+      "difficultyRange": "Easy–Expert",
+      "playersLabel": "Single player",
+      "status": "live",
+      "estimatedSession": "3 minutes",
+      "componentKey": "rail-switch",
+      "playMode": "internal",
+      "heroGradient": "from-sky-500 via-cyan-600 to-slate-900",
+      "seoTitle": "Rail Switch - Free Railway Switch & Train Dispatch Puzzle | TurboArcade",
+      "seoDescription": "Play Rail Switch free in your browser. Flip track switches, route multi-train diamond crossings across 40 solver-verified switchyards, and clear the Daily Yard.",
+      "controls": [
+        "Desktop: click any blue-framed switch tile to flip its turnout, press D to Dispatch or Reset trains, or use Arrow keys with Space/Enter to flip switches.",
+        "Mobile: tap any switch junction directly on the railway yard, then tap Dispatch to launch the locomotives."
+      ],
+      "bestFor": [
+        "Spatial logic players who enjoy planning clean routes before pressing Dispatch to watch the system run.",
+        "Fans of traffic and track puzzles looking for 40 escalating switchyards with live previews and three-star par targets.",
+        "Daily puzzle solvers who want a deterministic Daily Yard challenge with streak tracking and shareable results."
+      ],
+      "playNotes": [
+        "Every one of the 40 Rail Switch layouts is verified by the built-in minimum-flip solver so each board starts unsolved and has an exact par flip target.",
+        "If a locomotive derails or enters the wrong station, Reset trains returns every engine to its depot while keeping your switch adjustments intact for fast iteration.",
+        "Best flip counts, three-star ratings, and Daily Yard streaks are stored locally in your browser with no account required."
+      ],
+      "strategyTips": [
+        "Keep Route Preview turned ON while learning a yard—red end dots pinpoint the exact dead-end or wrong station before you launch a train.",
+        "Work backward from each colored station to its depot, especially when two lines share a central diamond crossing.",
+        "Watch for T+N badges on depots in Chapters 3 and 4; staggered departure timing prevents head-on collisions at shared crossings.",
+        "Toggle 2x Speed on long 7x7 Grand Central boards to test complex four-train layouts faster without losing visual clarity."
+      ],
+      "commonMistakes": [
+        "Pressing Dispatch immediately while one colored preview still terminates in a red derailment marker.",
+        "Forgetting that trains must enter a station through its open track edge rather than crashing into the back of a platform.",
+        "Hitting Restart instead of Reset trains after a derailment, which wipes out the switches you already set correctly.",
+        "Flipping a switch back and forth to inspect routes instead of using Undo, which adds extra flips above par."
+      ],
+      "faq": [
+        {
+          "question": "How do diamond crossings work in Rail Switch?",
+          "answer": "A diamond crossing lets horizontal and vertical trains pass straight across the same cell along their own tracks without turning. Just watch that two trains do not enter the crossing on the exact same tick."
+        },
+        {
+          "question": "What does the T+N badge on a depot mean?",
+          "answer": "A T+1 or T+2 depot delays that locomotive's launch by one or two ticks after you press Dispatch, creating safe timing gaps through busy multi-train intersections."
+        },
+        {
+          "question": "Can I keep my switches if a train crashes during dispatch?",
+          "answer": "Yes. Click Reset trains (or tap any switch directly after a crash) to return all trains to their depots while preserving your current switch settings."
+        }
+      ],
+      "testedOn": [
+        "Desktop mouse and keyboard",
+        "Mobile tap controls",
+        "Tablet-size viewport"
+      ],
+      "relatedHub": {
+        "href": "/traffic-puzzle-games",
+        "label": "Traffic Puzzle Games"
+      },
+      "lastChecked": "November 11, 2026"
     }
   ]
 }

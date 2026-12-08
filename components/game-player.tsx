@@ -155,6 +155,13 @@ const SignalRelayGame = dynamic(
     ),
   { loading: GameLoadingFallback },
 );
+const RailSwitchGame = dynamic(
+  () =>
+    import("@/components/games/rail-switch-game").then(
+      (mod) => mod.RailSwitchGame,
+    ),
+  { loading: GameLoadingFallback },
+);
 
 const GAME_COMPONENTS: Record<string, ComponentType> = {
   "meteor-sprint": MeteorSprintGame,
@@ -177,6 +184,7 @@ const GAME_COMPONENTS: Record<string, ComponentType> = {
   "checkers-lite": CheckersLiteGame,
   "patrol-escape": PatrolEscapeGame,
   "signal-relay": SignalRelayGame,
+  "rail-switch": RailSwitchGame,
 };
 
 type GamePlayerProps = {

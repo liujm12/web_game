@@ -50,7 +50,7 @@ export default async function AllGamesPage() {
               </h1>
             </div>
             <p className="max-w-xl text-sm leading-6 text-slate-400">
-              Start with nine games that have the strongest original mechanics,
+              Start with ten games that have the strongest original mechanics,
               guides, screenshots, and practical play guidance.
             </p>
           </div>
@@ -63,7 +63,7 @@ export default async function AllGamesPage() {
                 Editorial core
               </p>
               <h2 className="mt-1.5 text-2xl font-black text-white sm:text-3xl">
-                Start with our nine core games
+                Start with our ten core games
               </h2>
             </div>
             <p className="hidden max-w-xl text-sm leading-6 text-slate-400 md:block">
