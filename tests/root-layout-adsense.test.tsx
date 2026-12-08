@@ -5,12 +5,18 @@ import RootLayout from "@/app/layout";
 
 describe("RootLayout AdSense verification snippet", () => {
   const originalClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
+  const originalCfToken = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN;
 
   afterEach(() => {
     if (originalClient === undefined) {
       delete process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
     } else {
       process.env.NEXT_PUBLIC_ADSENSE_CLIENT = originalClient;
+    }
+    if (originalCfToken === undefined) {
+      delete process.env.NEXT_PUBLIC_CF_BEACON_TOKEN;
+    } else {
+      process.env.NEXT_PUBLIC_CF_BEACON_TOKEN = originalCfToken;
     }
   });
 
@@ -36,5 +42,23 @@ describe("RootLayout AdSense verification snippet", () => {
     );
 
     expect(html).toContain('data-scroll-behavior="smooth"');
+  });
+
+  it("renders the Cloudflare Web Analytics beacon script and respects NEXT_PUBLIC_CF_BEACON_TOKEN", () => {
+    const defaultHtml = renderToStaticMarkup(
+      <RootLayout>
+        <main>TurboArcade</main>
+      </RootLayout>,
+    );
+    expect(defaultHtml).toContain("https://static.cloudflareinsights.com/beacon.min.js");
+    expect(defaultHtml).toContain("0ad0381482ba42deaddc8f09d7ec5521");
+
+    process.env.NEXT_PUBLIC_CF_BEACON_TOKEN = "";
+    const disabledHtml = renderToStaticMarkup(
+      <RootLayout>
+        <main>TurboArcade</main>
+      </RootLayout>,
+    );
+    expect(disabledHtml).not.toContain("static.cloudflareinsights.com/beacon.min.js");
   });
 });

@@ -14,6 +14,7 @@ export const metadata: Metadata = {
 };
 
 const themeInitScript = `try{var t=localStorage.getItem("turboarcade-theme-v1");document.documentElement.dataset.theme=t==="dark"?"dark":"light";}catch(e){document.documentElement.dataset.theme="light";}`;
+const DEFAULT_CF_BEACON_TOKEN = "0ad0381482ba42deaddc8f09d7ec5521";
 
 export default function RootLayout({
   children,
@@ -21,6 +22,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim();
+  const cfBeaconToken = (
+    process.env.NEXT_PUBLIC_CF_BEACON_TOKEN ?? DEFAULT_CF_BEACON_TOKEN
+  ).trim();
 
   return (
     <html
@@ -41,6 +45,13 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col">
         {children}
+        {cfBeaconToken ? (
+          <script
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: cfBeaconToken })}
+          />
+        ) : null}
       </body>
     </html>
   );
