@@ -6,6 +6,7 @@ import type { GameRecord } from "@/lib/site-content";
 
 type GameCardProps = {
   game: GameRecord;
+  prioritizeImage?: boolean;
 };
 
 const gameCardCopy: Record<string, { cta: string; hook: string; badge: string }> = {
@@ -619,7 +620,7 @@ const GAME_COVERS: Record<string, string> = {
   "four-in-a-row": "/images/covers/four-in-a-row.webp",
   "checkers-lite": "/images/covers/checkers-lite.webp",
 };
-export function GameCard({ game }: GameCardProps) {
+export function GameCard({ game, prioritizeImage = false }: GameCardProps) {
   const copy = getCardCopy(game);
   const frame = getCardFrame(game);
   const coverSrc = GAME_COVERS[game.slug];
@@ -644,6 +645,7 @@ export function GameCard({ game }: GameCardProps) {
               alt=""
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              {...(prioritizeImage ? { loading: "eager", fetchPriority: "high" } : {})}
               className="object-cover transition duration-500 ease-out group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,6,23,0.52)_0%,rgba(2,6,23,0.06)_34%,rgba(2,6,23,0.16)_60%,rgba(2,6,23,0.88)_100%)]" />

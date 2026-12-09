@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -85,7 +86,15 @@ export default async function EditorialPolicyPage() {
               failure state. Controls are checked with the input methods the
               page claims to support. We also review the playable area on
               desktop and common mobile widths so instructions and controls do
-              not crowd out the game.
+              not crowd out the game. For fixed-level logic games (Patrol
+              Escape, Signal Relay, and Rail Switch), read{" "}
+              <Link
+                href="/how-we-verify-puzzle-levels"
+                className="font-bold text-cyan-200 hover:text-cyan-100"
+              >
+                How We Verify Puzzle Levels
+              </Link>{" "}
+              for details on our solver checks and pre-release test workflow.
             </p>
           </section>
 

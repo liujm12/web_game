@@ -242,3 +242,43 @@ export function buildTopicHubStructuredData(input: {
     ],
   };
 }
+
+export function buildEditorialArticleStructuredData(input: {
+  title: string;
+  description: string;
+  path: string;
+  updatedAt: string;
+}): JsonLdDocument {
+  const url = absoluteSiteUrl(input.path);
+  const dateModified = new Date(`${input.updatedAt} 12:00:00 UTC`)
+    .toISOString()
+    .slice(0, 10);
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline: input.title,
+        description: input.description,
+        dateModified,
+        mainEntityOfPage: url,
+        author: editorialTeamReference(),
+        publisher: organizationReference(),
+        inLanguage: "en-US",
+      },
+      {
+        "@type": "Organization",
+        "@id": editorialTeamId,
+        name: EDITORIAL_TEAM_NAME,
+        url: absoluteSiteUrl(EDITORIAL_POLICY_PATH),
+        parentOrganization: organizationReference(),
+      },
+      breadcrumbList([
+        { name: "Home", path: "/" },
+        { name: input.title, path: input.path },
+      ]),
+    ],
+  };
+}

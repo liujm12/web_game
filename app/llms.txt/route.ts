@@ -14,6 +14,7 @@ export async function GET() {
 ## About and policies
 - [About TurboArcade](${BASE_URL}/about): Site purpose and publishing approach.
 - [Editorial Policy](${BASE_URL}/editorial-policy): Testing, review, corrections, and advertising independence.
+- [How We Verify Puzzle Levels](${BASE_URL}/how-we-verify-puzzle-levels): Deterministic solver verification and pre-release test workflow across 220 fixed puzzle boards.
 - [Contact](${BASE_URL}/contact): Support and correction requests.
 - [Privacy Policy](${BASE_URL}/privacy)
 - [Terms](${BASE_URL}/terms)

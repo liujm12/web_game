@@ -82,11 +82,12 @@ const guideVerificationNotes = {
 
 function verifiedGuide(
   slug: keyof typeof guideVerificationNotes,
-  reviewedAt = GUIDE_REVIEW_DATE,
+  updatedAt = GUIDE_REVIEW_DATE,
+  verifiedAt = updatedAt,
 ) {
   return {
-    updatedAt: reviewedAt,
-    verifiedAt: reviewedAt,
+    updatedAt,
+    verifiedAt,
     verificationNote: guideVerificationNotes[slug],
   };
 }
@@ -955,7 +956,7 @@ export const guides: GameGuide[] = [
     summary:
       "Plan two shots ahead on the 5x7 board, trigger multi-step merge chains, and keep columns clear of the top danger line in Merge Shot 2048.",
     readTime: "6 min read",
-    ...verifiedGuide("merge-shot-2048-lane-and-combo-guide"),
+    ...verifiedGuide("merge-shot-2048-lane-and-combo-guide", "December 6, 2026", GUIDE_REVIEW_DATE),
     relatedGameSlugs: ["merge-shot-2048", "2048"],
     relatedGuideSlugs: ["2048-corner-strategy"],
     relatedHub: { href: "/categories/brain", label: "Brain Games" },
@@ -1017,7 +1018,7 @@ export const guides: GameGuide[] = [
     summary:
       "Keep buffer tubes open, clear complete four-layer colors in order, and use Undo cleanly to solve every Color Sort level.",
     readTime: "5 min read",
-    ...verifiedGuide("color-sort-tube-planning-guide"),
+    ...verifiedGuide("color-sort-tube-planning-guide", "December 6, 2026", GUIDE_REVIEW_DATE),
     relatedGameSlugs: ["color-sort"],
     relatedGuideSlugs: ["minesweeper-opening-and-pattern-guide"],
     relatedHub: { href: "/categories/brain", label: "Brain Games" },
@@ -1079,7 +1080,7 @@ export const guides: GameGuide[] = [
     summary:
       "Anchor rare letters to scan 8x8 Word Hunt grids faster and pair theme clues with smart letter order to protect your Hangman streak.",
     readTime: "6 min read",
-    ...verifiedGuide("word-hunt-and-hangman-pattern-guide"),
+    ...verifiedGuide("word-hunt-and-hangman-pattern-guide", "December 6, 2026", GUIDE_REVIEW_DATE),
     relatedGameSlugs: ["word-hunt", "hangman"],
     relatedGuideSlugs: ["memory-mosaic-and-pattern-pulse-training"],
     relatedHub: { href: "/categories/brain", label: "Brain Games" },
@@ -1140,7 +1141,7 @@ export const guides: GameGuide[] = [
     eyebrow: "Optical logic guide",
     summary: "Learn how to trace Signal Relay beams backward from receivers, spot forced mirror angles, and finish Chapter 1 circuits in par clicks.",
     readTime: "6 min read",
-    ...verifiedGuide("signal-relay-laser-mirror-basics", "November 28, 2026"),
+    ...verifiedGuide("signal-relay-laser-mirror-basics", "December 7, 2026"),
     relatedGameSlugs: ["signal-relay"],
     relatedGuideSlugs: ["signal-relay-splitters-and-dual-beams"],
     relatedHub: {
@@ -1204,7 +1205,7 @@ export const guides: GameGuide[] = [
     eyebrow: "Advanced circuit strategy",
     summary: "Master diamond prism splitters, bolted fixed mirrors, and cyan-amber optical filters across Chapters 2, 3, and 4 of Signal Relay.",
     readTime: "7 min read",
-    ...verifiedGuide("signal-relay-splitters-and-dual-beams", "November 28, 2026"),
+    ...verifiedGuide("signal-relay-splitters-and-dual-beams", "December 7, 2026"),
     relatedGameSlugs: ["signal-relay"],
     relatedGuideSlugs: ["signal-relay-laser-mirror-basics"],
     relatedHub: {
@@ -1268,7 +1269,7 @@ export const guides: GameGuide[] = [
     eyebrow: "Railway logic guide",
     summary: "Learn how to read switchyard turnouts, use live route previews to spot dead-end spurs, and clear Chapter 1 boards at three-star par flips.",
     readTime: "6 min read",
-    ...verifiedGuide("rail-switch-junction-planning-guide", "November 28, 2026"),
+    ...verifiedGuide("rail-switch-junction-planning-guide", "December 8, 2026"),
     relatedGameSlugs: ["rail-switch"],
     relatedGuideSlugs: ["rail-switch-multi-train-crossings-guide"],
     relatedHub: {
@@ -1332,7 +1333,7 @@ export const guides: GameGuide[] = [
     eyebrow: "Advanced dispatch strategy",
     summary: "Master simultaneous two-to-four train yards, diamond crossings, staggered T+N departures, and the Daily Yard challenge in Rail Switch.",
     readTime: "7 min read",
-    ...verifiedGuide("rail-switch-multi-train-crossings-guide", "November 28, 2026"),
+    ...verifiedGuide("rail-switch-multi-train-crossings-guide", "December 8, 2026"),
     relatedGameSlugs: ["rail-switch"],
     relatedGuideSlugs: ["rail-switch-junction-planning-guide"],
     relatedHub: {
@@ -1396,7 +1397,7 @@ export const guides: GameGuide[] = [
     eyebrow: "Arcade chain guide",
     summary: "Learn how to weave 8-direction diagonals, control terminal orb placement, and consistently trigger 6-node Nova ×8 shockwaves on the 6x6 Orbit Chain core.",
     readTime: "6 min read",
-    ...verifiedGuide("orbit-chain-long-link-strategy", "November 28, 2026"),
+    ...verifiedGuide("orbit-chain-long-link-strategy", "December 8, 2026"),
     relatedGameSlugs: ["orbit-chain"],
     relatedGuideSlugs: ["orbit-chain-daily-score-mastery"],
     relatedHub: {
@@ -1460,7 +1461,7 @@ export const guides: GameGuide[] = [
     eyebrow: "High-score arcade guide",
     summary: "Sustain your 20-move energy bar, lock in 5x combo streaks, adapt to high-tier spawn pools, and maximize seeded Daily Orbit runs.",
     readTime: "6 min read",
-    ...verifiedGuide("orbit-chain-daily-score-mastery", "November 28, 2026"),
+    ...verifiedGuide("orbit-chain-daily-score-mastery", "December 8, 2026"),
     relatedGameSlugs: ["orbit-chain"],
     relatedGuideSlugs: ["orbit-chain-long-link-strategy"],
     relatedHub: {

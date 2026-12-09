@@ -6,7 +6,7 @@
     "adsenseClient": "",
     "supportEmail": "hello@playturboarcade.com",
     "launchedAt": "2026-07-04",
-    "contentUpdatedAt": "2026-11-12",
+    "contentUpdatedAt": "2026-12-09",
     "adSlots": {
       "homeHero": "",
       "homepageFeatured": "",
@@ -176,7 +176,8 @@
         "href": "/categories/brain",
         "label": "Brain Games"
       },
-      "lastChecked": "November 11, 2026"
+      "lastChecked": "November 11, 2026",
+      "updatedAt": "November 11, 2026"
     },
     {
       "slug": "pattern-pulse",
@@ -255,7 +256,8 @@
         "href": "/categories/brain",
         "label": "Brain Games"
       },
-      "lastChecked": "November 11, 2026"
+      "lastChecked": "November 11, 2026",
+      "updatedAt": "November 11, 2026"
     },
     {
       "slug": "target-blitz",
@@ -334,7 +336,8 @@
         "href": "/categories/arcade",
         "label": "Arcade Games"
       },
-      "lastChecked": "November 11, 2026"
+      "lastChecked": "November 11, 2026",
+      "updatedAt": "November 11, 2026"
     },
     {
       "slug": "number-rush",
@@ -413,7 +416,8 @@
         "href": "/categories/brain",
         "label": "Brain Games"
       },
-      "lastChecked": "November 11, 2026"
+      "lastChecked": "November 11, 2026",
+      "updatedAt": "November 11, 2026"
     },
     {
       "slug": "2048",
@@ -492,7 +496,8 @@
         "href": "/categories/brain",
         "label": "Brain Games"
       },
-      "lastChecked": "November 11, 2026"
+      "lastChecked": "November 11, 2026",
+      "updatedAt": "November 11, 2026"
     },
     {
       "slug": "merge-shot-2048",
@@ -573,7 +578,8 @@
         "href": "/categories/brain",
         "label": "Brain Games"
       },
-      "lastChecked": "November 11, 2026"
+      "lastChecked": "November 11, 2026",
+      "updatedAt": "November 11, 2026"
     },
     {
       "slug": "snake",
@@ -652,7 +658,8 @@
         "href": "/categories/arcade",
         "label": "Arcade Games"
       },
-      "lastChecked": "November 11, 2026"
+      "lastChecked": "November 11, 2026",
+      "updatedAt": "November 11, 2026"
     },
     {
       "slug": "four-in-a-row",
@@ -726,7 +733,8 @@
         "Mobile browser",
         "Tablet-size viewport"
       ],
-      "lastChecked": "October 2026"
+      "lastChecked": "October 2026",
+      "updatedAt": "December 6, 2026"
     },
     {
       "slug": "breakout-blitz",
@@ -1128,7 +1136,8 @@
         "Mobile touch controls",
         "Tablet-size viewport"
       ],
-      "lastChecked": "October 2026"
+      "lastChecked": "October 2026",
+      "updatedAt": "December 6, 2026"
     },
     {
       "slug": "minesweeper",
@@ -1203,7 +1212,8 @@
         "Mouse",
         "Mobile tap controls"
       ],
-      "lastChecked": "October 2026"
+      "lastChecked": "October 2026",
+      "updatedAt": "December 6, 2026"
     },
     {
       "slug": "sudoku-sprint",
@@ -1278,7 +1288,8 @@
         "Mouse",
         "Mobile tap controls"
       ],
-      "lastChecked": "October 2026"
+      "lastChecked": "October 2026",
+      "updatedAt": "December 6, 2026"
     },
     {
       "slug": "word-hunt",
@@ -1421,7 +1432,8 @@
         "Mouse",
         "Mobile tap controls"
       ],
-      "lastChecked": "October 2026"
+      "lastChecked": "October 2026",
+      "updatedAt": "December 6, 2026"
     },
     {
       "slug": "color-sort",
@@ -1496,7 +1508,8 @@
         "Mouse",
         "Mobile tap controls"
       ],
-      "lastChecked": "October 2026"
+      "lastChecked": "October 2026",
+      "updatedAt": "December 6, 2026"
     },
     {
       "slug": "flappy-dash",
@@ -1571,7 +1584,8 @@
         "Mouse click",
         "Mobile tap controls"
       ],
-      "lastChecked": "October 2026"
+      "lastChecked": "October 2026",
+      "updatedAt": "December 6, 2026"
     },
     {
       "slug": "checkers-lite",
@@ -1646,7 +1660,8 @@
         "Mouse",
         "Mobile tap controls"
       ],
-      "lastChecked": "October 2026"
+      "lastChecked": "October 2026",
+      "updatedAt": "December 6, 2026"
     },
     {
       "slug": "patrol-escape",
@@ -1728,7 +1743,8 @@
         "href": "/traffic-puzzle-games",
         "label": "Traffic Puzzle Games"
       },
-      "lastChecked": "November 11, 2026"
+      "lastChecked": "December 7, 2026",
+      "updatedAt": "December 7, 2026"
     },
     {
       "slug": "signal-relay",
@@ -1809,7 +1825,8 @@
         "href": "/categories/brain",
         "label": "Brain Games"
       },
-      "lastChecked": "November 11, 2026"
+      "lastChecked": "December 7, 2026",
+      "updatedAt": "December 7, 2026"
     },
     {
       "slug": "rail-switch",
@@ -1890,7 +1907,8 @@
         "href": "/traffic-puzzle-games",
         "label": "Traffic Puzzle Games"
       },
-      "lastChecked": "November 11, 2026"
+      "lastChecked": "December 8, 2026",
+      "updatedAt": "December 8, 2026"
     },
     {
       "slug": "orbit-chain",
@@ -1970,7 +1988,8 @@
         "href": "/categories/arcade",
         "label": "Arcade Games"
       },
-      "lastChecked": "November 11, 2026"
+      "lastChecked": "December 8, 2026",
+      "updatedAt": "December 8, 2026"
     }
   ]
 }

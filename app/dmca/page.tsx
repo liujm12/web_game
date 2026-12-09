@@ -2,6 +2,7 @@ import { SiteFooter } from "@/components/site-footer";
 import type { Metadata } from "next";
 
 import { SiteHeader } from "@/components/site-header";
+import { STATIC_PAGE_UPDATED_AT } from "@/lib/page-dates";
 import { getSiteContent } from "@/lib/site-content";
 import { buildSocialMetadata } from "@/lib/social-metadata";
 
@@ -14,7 +15,7 @@ export const metadata: Metadata = buildSocialMetadata({
 
 export default async function DmcaPage() {
   const content = await getSiteContent();
-  const updatedAt = "July 24, 2026";
+  const updatedAt = STATIC_PAGE_UPDATED_AT["/dmca"];
 
   return (
     <div className="min-h-screen bg-slate-950 text-white">

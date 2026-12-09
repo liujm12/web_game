@@ -271,9 +271,8 @@ describe("SEO metadata", () => {
 });
 
 describe("sitemap", () => {
-  it("uses the current site and guide review date in the sitemap", async () => {
+  it("uses page-specific non-future dates and omits lastModified when exact dates are unavailable", async () => {
     const entries = await sitemap();
-    const expectedLastModified = "2026-11-12";
     const guideUrls = new Set(
       guides.map(
         (guide) => `https://playturboarcade.com/guides/${guide.slug}`,
@@ -282,14 +281,22 @@ describe("sitemap", () => {
     const catalogEntries = entries.filter(
       (entry) => !guideUrls.has(entry.url),
     );
+    const nowMs = Date.now() + 86_400_000;
 
     expect(entries.length).toBeGreaterThan(20);
     expect(entries.some((entry) => entry.url === "https://playturboarcade.com/traffic-puzzle-games")).toBe(true);
+    expect(entries.some((entry) => entry.url === "https://playturboarcade.com/how-we-verify-puzzle-levels")).toBe(true);
+    expect(
+      new Set(
+        catalogEntries
+          .filter((entry) => entry.lastModified)
+          .map((entry) => new Date(entry.lastModified!).toISOString().slice(0, 10)),
+      ).size,
+    ).toBeGreaterThan(3);
     expect(
       catalogEntries.every(
         (entry) =>
-          entry.lastModified &&
-          new Date(entry.lastModified).toISOString().slice(0, 10) === expectedLastModified,
+          !entry.lastModified || new Date(entry.lastModified).getTime() <= nowMs,
       ),
     ).toBe(true);
     expect(

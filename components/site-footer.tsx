@@ -11,6 +11,7 @@ const footerLinks = [
   { href: "/my-games", label: "My Games" },
   { href: "/about", label: "About" },
   { href: "/editorial-policy", label: "Editorial Policy" },
+  { href: "/how-we-verify-puzzle-levels", label: "How We Verify Levels" },
   { href: "/privacy", label: "Privacy Policy" },
   { href: "/terms", label: "Terms" },
   { href: "/contact", label: "Contact" },

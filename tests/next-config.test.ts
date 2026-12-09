@@ -21,4 +21,23 @@ describe("next config", () => {
       ]),
     );
   });
+
+  it("applies the four baseline security headers across all routes without blocking same-origin embeds", async () => {
+    const headerRules = await nextConfig.headers?.();
+
+    expect(headerRules).toBeDefined();
+    const globalRule = headerRules?.find((rule) => rule.source === "/:path*");
+    expect(globalRule).toBeDefined();
+
+    const headerMap = Object.fromEntries(
+      (globalRule?.headers ?? []).map((h) => [h.key, h.value]),
+    );
+    expect(headerMap["X-Content-Type-Options"]).toBe("nosniff");
+    expect(headerMap["Referrer-Policy"]).toBe("strict-origin-when-cross-origin");
+    expect(headerMap["Permissions-Policy"]).toBe(
+      "camera=(), microphone=(), geolocation=()",
+    );
+    expect(headerMap["X-Frame-Options"]).toBe("SAMEORIGIN");
+    expect(headerMap["Content-Security-Policy"]).toBeUndefined();
+  });
 });

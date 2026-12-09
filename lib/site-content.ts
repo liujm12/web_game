@@ -59,6 +59,7 @@ export type GameRecord = {
     answer: string;
   }[];
   testedOn?: string[];
+  updatedAt?: string;
   lastChecked?: string;
   relatedHub?: {
     href: string;

@@ -45,7 +45,7 @@ describe("visible editorial attribution", () => {
       }),
     );
 
-    expect(screen.getByText("Last checked: November 11, 2026")).toBeInTheDocument();
+    expect(screen.getByText("Last checked: December 7, 2026")).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "How we test games" }),
     ).toHaveAttribute("href", "/editorial-policy");

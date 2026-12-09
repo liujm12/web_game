@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { describe, expect, it } from "vitest";
 
 import { guides } from "@/data/guides";
+import { isFutureEditorialDate, parseExactDate } from "@/lib/page-dates";
 import { getGameBySlug, getSiteContent } from "@/lib/site-content";
 
 describe("game content quality gates", () => {
@@ -164,7 +165,14 @@ describe("game content quality gates", () => {
       expect(game?.testedOn?.length, `${slug} tested devices`).toBeGreaterThanOrEqual(3);
       expect(game?.testedOn?.join(" "), `${slug} desktop test`).toMatch(/desktop/i);
       expect(game?.testedOn?.join(" "), `${slug} mobile test`).toMatch(/mobile/i);
-      expect(game?.lastChecked, `${slug} review date`).toBe("November 11, 2026");
+      expect(
+        parseExactDate(game?.lastChecked),
+        `${slug} exact review date`,
+      ).not.toBeNull();
+      expect(
+        isFutureEditorialDate(game?.lastChecked ?? ""),
+        `${slug} non-future review date`,
+      ).toBe(false);
       expect(game?.relatedHub?.href, `${slug} center href`).toMatch(/^\/(categories|traffic-puzzle-games)/);
       expect(game?.relatedHub?.label, `${slug} center label`).toBeTruthy();
 

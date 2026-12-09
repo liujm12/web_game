@@ -106,8 +106,12 @@ export default async function Home() {
             </Link>
           </div>
           <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-            {featuredGames.map((game) => (
-              <GameCard key={game.slug} game={game} />
+            {featuredGames.map((game, index) => (
+              <GameCard
+                key={game.slug}
+                game={game}
+                prioritizeImage={index === 0}
+              />
             ))}
           </div>
         </section>

@@ -20,7 +20,12 @@ import {
   EDITORIAL_POLICY_UPDATED_AT,
   EDITORIAL_TEAM_NAME,
 } from "@/lib/editorial";
-import { getSiteContent } from "@/lib/site-content";
+import {
+  isFutureEditorialDate,
+  parseExactDate,
+  STATIC_PAGE_UPDATED_AT,
+} from "@/lib/page-dates";
+import { getPublicGames, getSiteContent } from "@/lib/site-content";
 
 afterEach(() => cleanup());
 
@@ -35,7 +40,9 @@ describe("content authenticity", () => {
     expect(policyText).toMatch(/site-level publishing byline/i);
     expect(policyText).toMatch(/does not claim a particular staff size/i);
     expect(policyText).toContain(EDITORIAL_TEAM_NAME);
-    expect(EDITORIAL_POLICY_UPDATED_AT).toBe("November 12, 2026");
+    expect(EDITORIAL_POLICY_UPDATED_AT).toBe(
+      STATIC_PAGE_UPDATED_AT["/editorial-policy"],
+    );
     cleanup();
 
     const about = render(await AboutPage());
@@ -58,16 +65,27 @@ describe("content authenticity", () => {
     expect(text).toMatch(/do not invent testimonials, audience figures, rankings, or gameplay results/i);
   });
 
-  it("publishes a current, game-specific verification record for every guide", async () => {
-    const today = new Date("2026-11-28T23:59:59Z");
+  it("publishes a current, game-specific verification record for every guide without future dates", async () => {
+    const now = new Date();
     const oldestAcceptedReview = new Date("2026-10-01T00:00:00Z");
 
     for (const guide of guides) {
-      expect(guide.updatedAt).toBe(guide.verifiedAt);
       expect(guide.verificationNote.length).toBeGreaterThan(110);
-      const reviewedAt = new Date(`${guide.verifiedAt} 12:00:00 UTC`);
-      expect(reviewedAt.getTime()).toBeLessThanOrEqual(today.getTime());
-      expect(reviewedAt.getTime()).toBeGreaterThanOrEqual(
+
+      const updatedDate = parseExactDate(guide.updatedAt);
+      const verifiedDate = parseExactDate(guide.verifiedAt);
+      expect(updatedDate, `${guide.slug} updatedAt must be an exact date`).not.toBeNull();
+      expect(verifiedDate, `${guide.slug} verifiedAt must be an exact date`).not.toBeNull();
+
+      expect(
+        isFutureEditorialDate(guide.updatedAt, now),
+        `${guide.slug} updatedAt cannot be in the future`,
+      ).toBe(false);
+      expect(
+        isFutureEditorialDate(guide.verifiedAt, now),
+        `${guide.slug} verifiedAt cannot be in the future`,
+      ).toBe(false);
+      expect(verifiedDate!.getTime()).toBeGreaterThanOrEqual(
         oldestAcceptedReview.getTime(),
       );
 
@@ -85,6 +103,26 @@ describe("content authenticity", () => {
       expect(screen.getByText(guide.verificationNote)).toBeInTheDocument();
       expect(document.body.textContent).not.toMatch(/Written and reviewed by/i);
       cleanup();
+    }
+
+    const content = await getSiteContent();
+    for (const game of getPublicGames(content)) {
+      if (game.updatedAt) {
+        expect(
+          parseExactDate(game.updatedAt),
+          `${game.slug} updatedAt must be exact day`,
+        ).not.toBeNull();
+        expect(
+          isFutureEditorialDate(game.updatedAt, now),
+          `${game.slug} updatedAt cannot be future`,
+        ).toBe(false);
+      }
+      if (game.lastChecked) {
+        expect(
+          isFutureEditorialDate(game.lastChecked, now),
+          `${game.slug} lastChecked cannot be future`,
+        ).toBe(false);
+      }
     }
   });
 
@@ -125,8 +163,11 @@ describe("content authenticity", () => {
     }
   });
 
-  it("records the site content review on the date of this audit", async () => {
+  it("records a valid, non-future site content update date", async () => {
     const content = await getSiteContent();
-    expect(content.site.contentUpdatedAt).toBe("2026-11-12");
+    expect(parseExactDate(content.site.contentUpdatedAt)).not.toBeNull();
+    expect(
+      isFutureEditorialDate(content.site.contentUpdatedAt ?? ""),
+    ).toBe(false);
   });
 });

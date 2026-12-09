@@ -409,11 +409,15 @@ export function solveConcisePatrolEscape(
   return path;
 }
 
-export function getGroupedPatrolEscapeHint(state: PatrolEscapeState): PatrolEscapeMove | null {
-  const concise = solveConcisePatrolEscape(state);
+export function getGroupedPatrolEscapeHint(
+  state: PatrolEscapeState,
+  conciseMaximumStates = 75_000,
+  bfsMaximumStates = 75_000,
+): PatrolEscapeMove | null {
+  const concise = solveConcisePatrolEscape(state, conciseMaximumStates);
   if (concise.length > 0) return concise[0];
 
-  const solution = solvePatrolEscape(state);
+  const solution = solvePatrolEscape(state, bfsMaximumStates);
   const first = solution[0];
   if (!first) return null;
 

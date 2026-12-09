@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { STATIC_PAGE_UPDATED_AT } from "@/lib/page-dates";
 import { getSiteContent } from "@/lib/site-content";
 import { buildSocialMetadata } from "@/lib/social-metadata";
 
@@ -14,7 +15,7 @@ export const metadata: Metadata = buildSocialMetadata({
 
 export default async function PrivacyPage() {
   const content = await getSiteContent();
-  const updatedAt = "December 6, 2026";
+  const updatedAt = STATIC_PAGE_UPDATED_AT["/privacy"];
 
   return (
     <div className="min-h-screen bg-slate-950 text-white">
@@ -104,6 +105,24 @@ export default async function PrivacyPage() {
                 . Where required by applicable law (such as EEA, UK, or Swiss
                 regulations), TurboArcade displays consent choices through
                 Google&apos;s Privacy &amp; messaging tools.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-xl font-semibold text-white">
+                Web analytics (cookieless performance and traffic metrics)
+              </h2>
+              <p className="mt-3">
+                TurboArcade uses Cloudflare Web Analytics (loaded from{" "}
+                <code className="rounded bg-white/10 px-1.5 py-0.5 text-cyan-100">
+                  static.cloudflareinsights.com/beacon.min.js
+                </code>
+                ) to measure aggregate page views, referrer domains, country-level
+                traffic distribution, and Core Web Vitals performance metrics
+                (such as Largest Contentful Paint, Interaction to Next Paint, and
+                Cumulative Layout Shift). Cloudflare Web Analytics does not set
+                client-side cookies, does not record URL query parameters, and is
+                not used to build cross-site personal profiles.
               </p>
             </section>
 

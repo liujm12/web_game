@@ -186,6 +186,14 @@ export default async function GamePage({ params }: GamePageProps) {
                 >
                   How we test games
                 </Link>
+                {["patrol-escape", "signal-relay", "rail-switch"].includes(game.slug) ? (
+                  <Link
+                    href="/how-we-verify-puzzle-levels"
+                    className="rounded-2xl border border-cyan-200/10 bg-cyan-300/[0.055] px-4 py-3 font-semibold text-cyan-200 hover:text-cyan-100"
+                  >
+                    How we verify puzzle levels
+                  </Link>
+                ) : null}
               </div>
             </div>
           </aside>

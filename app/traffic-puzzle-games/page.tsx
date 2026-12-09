@@ -58,7 +58,7 @@ export default async function TrafficPuzzleGamesPage() {
       </div>
       <section className="mt-8 rounded-[28px] border border-cyan-200/15 bg-cyan-300/[0.05] p-6 sm:p-8">
         <h2 className="text-2xl font-black">Start with the original board set</h2>
-        <p className="mt-3 max-w-4xl text-sm leading-7 text-slate-300">Patrol Escape is TurboArcade&apos;s original traffic-grid game: 120 named boards, a six-by-six board, direction-locked vehicles, locally saved best moves, hints, undo, and a solver-checked route to the exit. The final twenty Master boards each have at least eight blockers and a verified shortest path of twenty or more grid steps.</p>
+        <p className="mt-3 max-w-4xl text-sm leading-7 text-slate-300">Patrol Escape is TurboArcade&apos;s original traffic-grid implementation: 120 named boards, a six-by-six board, direction-locked vehicles, locally saved best moves, hints, undo, and a solver-checked route to the exit. The final twenty Master boards each have at least eight blockers and a verified shortest path of twenty or more grid steps. See <Link className="font-bold text-cyan-200 hover:text-cyan-100" href="/how-we-verify-puzzle-levels">How We Verify Puzzle Levels</Link> for a technical breakdown of the BFS par solver and concise drag-hint search.</p>
       </section>
       <section className="mt-10">
         <h2 className="text-3xl font-black">Related strategy games</h2>
