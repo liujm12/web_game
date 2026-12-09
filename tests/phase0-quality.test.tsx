@@ -80,6 +80,7 @@ describe("Phase 0 launch quality gates", () => {
 
     // Pages without an exact day-level update omit lastModified instead of fabricating one
     expect(byUrl.get("https://playturboarcade.com/about")?.lastModified).toBeUndefined();
+    expect(byUrl.get("https://playturboarcade.com/contact")?.lastModified).toBeUndefined();
     expect(
       byUrl.get("https://playturboarcade.com/games/meteor-sprint")?.lastModified,
     ).toBeUndefined();

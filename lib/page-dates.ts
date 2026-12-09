@@ -9,7 +9,6 @@ export const STATIC_PAGE_UPDATED_AT = {
   "/terms": "July 24, 2026",
   "/dmca": "July 24, 2026",
   "/editorial-policy": "December 9, 2026",
-  "/contact": "December 6, 2026",
   "/traffic-puzzle-games": "December 9, 2026",
   "/how-we-verify-puzzle-levels": "December 9, 2026",
 } as const;

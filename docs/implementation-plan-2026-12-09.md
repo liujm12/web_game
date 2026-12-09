@@ -115,6 +115,69 @@
 
 *(注：所有带查询参数的访问在页面 HTML 中均保持 `<link rel="canonical" href="https://playturboarcade.com/games/patrol-escape" />` 指向无参数规范主地址。)*
 
+#### 3. 各渠道可直接复制发布的英文定稿文案（已通过事实核查）
+
+##### A. `itch.io` 项目页定稿（单款首发完整可玩版 `Patrol Escape`）
+- **Title**: `Patrol Escape — 120-Level Solver-Verified Sliding Traffic Puzzle`
+- **Short tagline**: `Slide direction-locked vehicles, use concise Ghost Hints, and clear 120 distinct solver-verified grids + Daily Dispatch.`
+- **Description**:
+  ```markdown
+  Patrol Escape is TurboArcade's original sliding-traffic puzzle implementation built for instant browser play on desktop and mobile—free to play, no login, and no downloads.
+
+  ### What's inside this full playable build
+  - **120 distinct, solver-verified 6x6 boards** across 5 escalating chapters (Easy 4-step warmups to Master 20+ step grids)
+  - **Smooth live pointer drag** + keyboard navigation, Undo, Restart, and 3-star par targets
+  - **Concise Ghost Hints** powered by a bucketed shortest-path search that groups multi-cell slides cleanly while targeting optimal grid-step routes
+  - **Daily Dispatch** challenge with UTC date seeding and one-click result sharing
+
+  ### Explore more solver-verified games & guides
+  - Full TurboArcade catalog (including Signal Relay, Rail Switch, and Orbit Chain): https://playturboarcade.com/?utm_source=itch&utm_medium=project_page&utm_campaign=patrol_escape_launch
+  - Patrol Escape web page & strategy notes: https://playturboarcade.com/games/patrol-escape?utm_source=itch&utm_medium=project_page&utm_campaign=patrol_escape_launch
+  - How we verify all 220 puzzle boards with deterministic solvers: https://playturboarcade.com/how-we-verify-puzzle-levels?utm_source=itch&utm_medium=project_page&utm_campaign=patrol_escape_launch
+  ```
+- **Tags**: `puzzle`, `sliding-puzzle`, `logic`, `traffic`, `browser`, `mobile-friendly`, `daily-challenge`, `free`
+
+##### B. Reddit `r/WebGames` 首发贴定稿
+- **Title**: `[HTML5] Patrol Escape – 120 distinct solver-verified sliding traffic puzzles with live drag & Daily Dispatch (free, no login)`
+- **Link URL**: `https://playturboarcade.com/games/patrol-escape?utm_source=reddit&utm_medium=social&utm_campaign=r_webgames_patrol_escape`
+- **Author first comment**:
+  ```text
+  Hi r/WebGames! I built Patrol Escape as an original browser implementation of a 6x6 sliding-traffic puzzle—free to play in the browser on mobile or desktop with no login required.
+
+  A few details I spent extra care on:
+  - Every one of the 120 boards is checked by a typed-array BFS solver so there are no dead layouts and every par target equals the shortest single-cell step count.
+  - The Hint button groups consecutive slides on the same vehicle so hints feel like natural drags rather than chopped single-cell nudges.
+  - Sound effects are synthesized directly with the Web Audio API (with a quick Sound On/Off toggle right below the board).
+
+  If you try a few levels—or jump into Chapter 3+ / Daily Dispatch via the level picker—I'd really appreciate feedback on how the drag responsiveness and difficulty curve feel!
+  ```
+
+##### C. Reddit `r/puzzles` 单关卡挑战贴定稿（与 `r/WebGames` 间隔至少 7–10 天）
+- **Title**: `Can you clear this 6x6 Master traffic grid in 20 grid steps? (Level 101)`
+- **Post format**: 上传 `Patrol Escape` 第 101 关清晰棋盘实机截图
+- **Author first comment**:
+  ```text
+  Rules: Horizontal vehicles slide only left/right, vertical vehicles slide only up/down, and the goal is to guide the blue patrol cruiser out the right-hand exit on row 3.
+
+  Our BFS solver verifies a minimum route of 20 single-cell grid steps on this board. If you want to test your route interactively in the browser (free, no login):
+  https://playturboarcade.com/games/patrol-escape?level=101&utm_source=reddit&utm_medium=social&utm_campaign=r_puzzles_lv101
+  ```
+
+##### D. Hacker News `Show HN` 压轴贴定稿（待前几轮反馈收口且账号满足社区条件后使用）
+- **Title**: `Show HN: Patrol Escape – 120 sliding-block puzzles verified by a typed-array BFS solver`
+- **Link URL**: `https://playturboarcade.com/games/patrol-escape?utm_source=hackernews&utm_medium=social&utm_campaign=show_hn_patrol_escape`
+- **Author first comment**:
+  ```text
+  Hi HN, I built Patrol Escape (and three sibling browser puzzle/arcade games on TurboArcade) using Next.js, SVG/CSS, and synthesized Web Audio API sound effects without external game-engine libraries.
+
+  While building 120 traffic grids—plus 60 optical ray-tracing circuits in Signal Relay and 40 multi-train dispatch yards in Rail Switch—manual playtesting alone kept missing subtle shortcut routes that made stored par targets inaccurate. I ended up writing deterministic solvers in TypeScript and running them in our pre-release Vitest suite:
+  https://playturboarcade.com/how-we-verify-puzzle-levels?utm_source=hackernews&utm_medium=social&utm_campaign=show_hn_patrol_escape
+
+  Switching Patrol Escape's solver from object allocations to Int8Array coordinates + a Uint8Array(36) occupancy grid cut full 120-level verification from ~71.7s down to ~1.2s, and adding a lexicographic (gridSteps, dragCount) bucketed search kept in-game hints from splitting one smooth multi-cell slide across separate drags.
+
+  Feedback on mobile/desktop touch handling, solver edge cases, or level pacing is very welcome!
+  ```
+
 ---
 
 ### 任务 0.6 — Phase 0 完整验收门禁

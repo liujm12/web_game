@@ -22,7 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/about" },
     { path: "/privacy", dateStr: STATIC_PAGE_UPDATED_AT["/privacy"] },
     { path: "/terms", dateStr: STATIC_PAGE_UPDATED_AT["/terms"] },
-    { path: "/contact", dateStr: STATIC_PAGE_UPDATED_AT["/contact"] },
+    { path: "/contact" },
     { path: "/dmca", dateStr: STATIC_PAGE_UPDATED_AT["/dmca"] },
     {
       path: "/editorial-policy",
